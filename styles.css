@@ -303,7 +303,7 @@ tr:nth-child(even) td { background: #f4f8fb; }
 .hero-home .hero-inner { position: relative; z-index: 1; display: block; padding: 88px 20px 80px; }
 .hero-home .hero-copy { max-width: 640px; }
 .hero-home h1 { color: var(--white); font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
-.hero-home .lede { color: #dbe7f2; }
+.hero-home p.lede { color: #dbe7f2; }
 .hero-home .hero-note { color: #b9cddd; }
 .hero-home .eyebrow { color: #ffd98a; }
 .hero-home .btn-outline { border-color: var(--white); color: var(--white); }
