@@ -1,6 +1,6 @@
 /* Palm Bay Commercial Solar — shared stylesheet
    2026 modern style: deep navy + amber/solar orange, clean sans-serif,
-   generous whitespace, rounded cards, soft shadows, sticky header, hamburger nav. */
+   generous whitespace, rounded cards, soft shadows, sticky header on desktop, hamburger nav. */
 :root {
   --navy: #0b2239;
   --navy-2: #123a5c;
@@ -50,10 +50,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); flex-shrink: 0; }
 .brand-mark {
-  width: 48px; height: 48px; border-radius: 12px; flex: 0 0 48px;
-  background: var(--amber);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 26px; font-weight: 800; color: var(--navy);
+  width: 48px; height: 48px; flex: 0 0 48px;
 }
 .brand-name { font-size: 1.12rem; font-weight: 800; line-height: 1.15; letter-spacing: .2px; }
 .brand-tag { font-size: .78rem; color: var(--muted); line-height: 1.25; }
@@ -234,6 +231,10 @@ tr:nth-child(even) td { background: #f4f8fb; }
 
 /* ---------- Footer: substantial dark navy band ---------- */
 .site-footer { background: var(--navy-3); color: #c6d6e4; border-top: 3px solid var(--amber); }
+.footer-brand .brand-mark {
+  background: var(--amber); border-radius: 10px; padding: 5px;
+  width: 46px; height: 46px; flex-basis: 46px; margin-bottom: 12px;
+}
 .footer-cta {
   max-width: var(--max); margin: 0 auto; padding: 40px 20px 8px;
   display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
@@ -261,6 +262,7 @@ tr:nth-child(even) td { background: #f4f8fb; }
   .main-nav a { padding: 9px 9px; }
 }
 @media (max-width: 900px) {
+  .site-header { position: static; }
   .hero-inner, .two-col { grid-template-columns: 1fr; }
   .card-grid, .steps { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: repeat(2, 1fr); }
