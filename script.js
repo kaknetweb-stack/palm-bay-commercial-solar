@@ -1,62 +1,106 @@
-// Palm Bay Commercial Solar — shared site scripts
-// 1) Mobile hamburger menu  2) Home-page savings estimator  3) Quote form (client-side only)
+// Palm Bay Commercial Solar — vanilla JS (<15KB): menu, header shadow,
+// reveal-on-scroll, savings estimator, 3-step quote form. Progressive enhancement:
+// content and form fields remain usable without JS.
 (function () {
   "use strict";
+  document.documentElement.classList.remove("no-js");
+  document.documentElement.classList.add("js");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // --- Hamburger menu ---
-  var toggle = document.querySelector(".nav-toggle");
+  // Mobile menu
+  var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("main-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+  }
+
+  // Header shadow after scroll (desktop sticky header)
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Reveal on scroll (final numbers are already in the HTML)
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  // Savings estimator: ~1,500 kWh per kW per year, $0.11/kWh (labelled estimate)
+  document.querySelectorAll("[data-estimator]").forEach(function (box) {
+    var kw = box.querySelector("[data-est-kw]");
+    var kwVal = box.querySelector("[data-est-kw-val]");
+    var kwh = box.querySelector("[data-est-kwh]");
+    var save = box.querySelector("[data-est-save]");
+    var mo = box.querySelector("[data-est-month]");
+    if (!kw) return;
+    var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+    var update = function () {
+      var size = parseFloat(kw.value) || 0;
+      var annualKwh = size * 1500;
+      var annualSave = annualKwh * 0.11;
+      if (kwVal) kwVal.textContent = fmt(size) + " kW";
+      if (kwh) kwh.textContent = fmt(annualKwh) + " kWh";
+      if (save) save.textContent = "$" + fmt(annualSave);
+      if (mo) mo.textContent = "$" + fmt(annualSave / 12);
+    };
+    kw.addEventListener("input", update);
+    update();
+  });
+
+  // 3-step quote form (client-side demo; contact details last)
+  document.querySelectorAll("[data-quote-form]").forEach(function (form) {
+    var steps = Array.prototype.slice.call(form.querySelectorAll(".form-step"));
+    var bar = form.querySelector(".progress .bar i");
+    var label = form.querySelector(".progress .step-label");
+    var success = form.querySelector(".form-success");
+    var current = 0;
+    function show(i) {
+      current = Math.max(0, Math.min(i, steps.length - 1));
+      steps.forEach(function (s, idx) { s.classList.toggle("active", idx === current); });
+      if (bar) bar.style.width = ((current + 1) / steps.length * 100) + "%";
+      if (label) label.textContent = "Step " + (current + 1) + " of " + steps.length;
+      var first = steps[current].querySelector("input,select,textarea");
+      if (first && current > 0) first.focus({ preventScroll: true });
+    }
+    function valid(stepEl) {
+      var fields = stepEl.querySelectorAll("[required]");
+      for (var i = 0; i < fields.length; i++) {
+        if (!fields[i].checkValidity()) { fields[i].reportValidity(); return false; }
       }
+      return true;
+    }
+    form.querySelectorAll("[data-next]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (valid(steps[current])) show(current + 1);
+      });
     });
-  }
-
-  // --- Savings estimator (home page) ---
-  // Basis: ~1,500 kWh per kW per year on the Space Coast; commercial
-  // electricity assumed at $0.11/kWh for the rough size estimate.
-  var billInput = document.getElementById("monthly-bill");
-  var billRange = document.getElementById("monthly-bill-range");
-  var sizeOut = document.getElementById("est-size");
-  var prodOut = document.getElementById("est-production");
-  var panelsOut = document.getElementById("est-panels");
-  function updateEstimator() {
-    if (!billInput) return;
-    var bill = parseFloat(billInput.value) || 0;
-    if (billRange) billRange.value = bill;
-    var monthlyKwh = bill / 0.11;
-    var annualKwh = monthlyKwh * 12;
-    var kw = annualKwh / 1500;
-    var production = kw * 1500;
-    var panels = Math.round((kw * 1000) / 400);
-    if (sizeOut) sizeOut.textContent = kw > 0 ? kw.toFixed(0) + " kW" : "—";
-    if (prodOut) prodOut.textContent = production > 0 ? Math.round(production).toLocaleString("en-US") + " kWh/yr" : "—";
-    if (panelsOut) panelsOut.textContent = panels > 0 ? "~" + panels.toLocaleString("en-US") + " panels" : "—";
-  }
-  if (billInput) {
-    billInput.addEventListener("input", updateEstimator);
-    if (billRange) billRange.addEventListener("input", function () { billInput.value = billRange.value; updateEstimator(); });
-    updateEstimator();
-  }
-
-  // --- Quote form (client-side only; no backend on this demo site) ---
-  var form = document.getElementById("quote-form");
-  var success = document.getElementById("form-success");
-  if (form) {
+    form.querySelectorAll("[data-back]").forEach(function (btn) {
+      btn.addEventListener("click", function () { show(current - 1); });
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      form.style.display = "none";
-      if (success) {
-        success.style.display = "block";
-        success.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (!valid(steps[current])) return;
+      steps.forEach(function (s) { s.classList.remove("active"); });
+      var progress = form.querySelector(".progress");
+      if (progress) progress.style.display = "none";
+      if (success) { success.classList.add("active"); success.focus(); }
     });
-  }
+    show(0);
+  });
 })();
