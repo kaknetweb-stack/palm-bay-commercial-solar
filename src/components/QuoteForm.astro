@@ -1,0 +1,212 @@
+---
+/* 3-step feasibility-estimate form. Client-side only; demo success state.
+   Interest can be pre-selected via ?interest=rooftop|carport|storage|maintenance|ev|unsure
+   or [data-interest] links pointing at this form. */
+interface Props { id?: string }
+const { id = 'quote-form' } = Astro.props;
+const building = ['Warehouse / distribution','Office','Retail','School / municipal','Dealership','Industrial / manufacturing','Other commercial'];
+const interest = [
+  ['rooftop','Rooftop solar'],['carport','Solar carport or ground-mount'],
+  ['storage','Battery storage / resilience'],['ev','Workplace EV charging'],
+  ['maintenance','Monitoring, maintenance or repair'],['unsure','Not sure yet — advise me'],
+];
+const bills = ['Under $1,000','$1,000 – $2,500','$2,500 – $5,000','$5,000 – $10,000','Over $10,000','Not sure'];
+const roofs = ['Under 10,000 sq ft','10,000 – 25,000 sq ft','25,000 – 50,000 sq ft','50,000 – 100,000 sq ft','Over 100,000 sq ft','Land / parking, no roof','Not sure'];
+const timelines = ['As soon as possible','3–6 months','6–12 months','Just researching'];
+---
+<form class="qform" id={id} novalidate>
+  <div class="qf-top">
+    <span class="mono">Feasibility estimate — request</span>
+    <span class="mono" data-step-label>Step 01 / 03</span>
+  </div>
+  <div class="qf-progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <fieldset class="qf-step on" data-step="1">
+    <legend><span class="n">01</span> The building</legend>
+    <p class="qf-q">What kind of building is it?</p>
+    <div class="chips" data-group="building">
+      {building.map(b => <button type="button" class="chip" data-value={b}>{b}</button>)}
+    </div>
+    <p class="qf-q">What are you interested in?</p>
+    <div class="chips" data-group="interest">
+      {interest.map(([v, label]) => <button type="button" class="chip" data-value={v} data-label={label}>{label}</button>)}
+    </div>
+    <p class="qf-err" data-err hidden>Pick a building type and an interest to continue.</p>
+    <div class="qf-nav"><span></span><button type="button" class="btn btn-ink" data-next>Continue <span class="arr">→</span></button></div>
+  </fieldset>
+
+  <fieldset class="qf-step" data-step="2">
+    <legend><span class="n">02</span> The load</legend>
+    <p class="qf-q">Roughly what is the monthly electric bill?</p>
+    <div class="chips" data-group="bill">
+      {bills.map(b => <button type="button" class="chip" data-value={b}>{b}</button>)}
+    </div>
+    <p class="qf-q">How much roof, land or parking could carry an array?</p>
+    <div class="chips" data-group="roof">
+      {roofs.map(b => <button type="button" class="chip" data-value={b}>{b}</button>)}
+    </div>
+    <p class="qf-q">When would you want it built?</p>
+    <div class="chips" data-group="timeline">
+      {timelines.map(b => <button type="button" class="chip" data-value={b}>{b}</button>)}
+    </div>
+    <p class="qf-err" data-err hidden>Answer the three questions above to continue.</p>
+    <div class="qf-nav">
+      <button type="button" class="btn btn-ghost" data-back>← Back</button>
+      <button type="button" class="btn btn-ink" data-next>Continue <span class="arr">→</span></button>
+    </div>
+  </fieldset>
+
+  <fieldset class="qf-step" data-step="3">
+    <legend><span class="n">03</span> Where to send it</legend>
+    <div class="qf-fields">
+      <label>Your name *
+        <input name="name" type="text" autocomplete="name" required placeholder="Full name" /></label>
+      <label>Company
+        <input name="company" type="text" autocomplete="organization" placeholder="Company name" /></label>
+      <label>Phone *
+        <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(321) 555-0100" /></label>
+      <label>Email *
+        <input name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@company.com" /></label>
+      <label class="wide">Property address or ZIP
+        <input name="zip" type="text" autocomplete="postal-code" placeholder="Palm Bay, FL 32907" /></label>
+      <label class="wide">Anything we should know? Roof age, planned expansion, outages that hurt…
+        <textarea name="notes" rows="3"></textarea></label>
+    </div>
+    <p class="qf-err" data-err hidden>We need a name, a phone number and a valid email to send the estimate.</p>
+    <div class="qf-nav">
+      <button type="button" class="btn btn-ghost" data-back>← Back</button>
+      <button type="submit" class="btn btn-accent">Request the estimate <span class="arr">→</span></button>
+    </div>
+    <p class="qf-note mono-sm">No obligation. No call center. The estimate states its assumptions in writing.</p>
+  </fieldset>
+
+  <div class="qf-done" data-done hidden>
+    <p class="mono" style="color:var(--accent-ink)">Request recorded</p>
+    <h3 class="h-sub" style="margin:14px 0 12px">Here is what you asked for.</h3>
+    <div class="qf-summary mono" data-summary></div>
+    <p style="color:var(--ink-2);max-width:60ch">In a live deployment this would go straight to the estimating desk, and the next step would be a call to schedule the bill review. This is a demo form — nothing was sent. To talk now, call <a href="tel:+13215550148">(321) 555-0148</a>.</p>
+    <button type="button" class="btn btn-ghost" data-reset style="margin-top:22px">Start again</button>
+  </div>
+</form>
+
+<style>
+  .qform{border:2px solid var(--ink);background:var(--ground);padding:clamp(22px,3.4vw,44px)}
+  .qf-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .qf-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 30px}
+  .qf-progress i{height:5px;background:var(--line-soft)}
+  .qf-progress i.on{background:var(--accent)}
+  .qf-step{border:0;display:none}
+  .qf-step.on{display:block}
+  .qf-step legend{font-size:clamp(26px,3.4vw,42px);font-weight:760;text-transform:uppercase;letter-spacing:-.01em;font-stretch:110%;padding:0;margin-bottom:8px}
+  .qf-step legend .n{color:var(--accent);margin-right:14px}
+  .qf-q{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin:26px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:var(--sans);font-size:15px;font-weight:560;padding:13px 18px;min-height:48px;
+    background:transparent;border:1px solid var(--ink);border-radius:2px;cursor:pointer;color:var(--ink);
+    transition:background .12s ease,color .12s ease;
+  }
+  .chip:hover{background:var(--ground-2)}
+  .chip.sel{background:var(--ink);color:var(--ground)}
+  .chip.sel::before{content:"■ ";color:var(--accent);font-size:11px}
+  .qf-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .qf-fields label{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);display:block}
+  .qf-fields .wide{grid-column:1/-1}
+  .qf-fields input,.qf-fields textarea{
+    display:block;width:100%;margin-top:8px;padding:15px 16px;font-family:var(--sans);font-size:16px;
+    background:#fff;border:1px solid var(--ink);border-radius:2px;color:var(--ink);
+  }
+  .qf-fields input:focus,.qf-fields textarea:focus{outline:3px solid var(--accent);outline-offset:0}
+  @media (max-width:640px){.qf-fields{grid-template-columns:1fr}}
+  .qf-nav{display:flex;justify-content:space-between;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .qf-err{margin-top:20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:#B3261E;text-transform:uppercase}
+  .qf-note{margin-top:18px;color:var(--ink-3)}
+  .qf-summary{border-top:2px solid var(--ink);margin:20px 0 24px;text-transform:none;letter-spacing:.02em;font-size:13px;line-height:2.1}
+  .qf-summary b{color:var(--accent-ink)}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.qform').forEach((form) => {
+    const steps = [...form.querySelectorAll<HTMLElement>('.qf-step')];
+    const bars = [...form.querySelectorAll<HTMLElement>('.qf-progress i')];
+    const label = form.querySelector('[data-step-label]')!;
+    const done = form.querySelector<HTMLElement>('[data-done]')!;
+    const picked: Record<string, string> = {};
+    const pickedLabel: Record<string, string> = {};
+    let cur = 0;
+
+    const show = (i: number) => {
+      cur = i;
+      steps.forEach((s, j) => s.classList.toggle('on', j === i));
+      bars.forEach((b, j) => b.classList.toggle('on', j <= i));
+      label.textContent = `Step 0${i + 1} / 03`;
+    };
+
+    form.querySelectorAll<HTMLElement>('.chips').forEach((group) => {
+      const key = group.dataset.group!;
+      group.querySelectorAll<HTMLButtonElement>('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          group.querySelectorAll('.chip').forEach(c => c.classList.remove('sel'));
+          chip.classList.add('sel');
+          picked[key] = chip.dataset.value!;
+          pickedLabel[key] = chip.dataset.label || chip.dataset.value!;
+        });
+      });
+    });
+
+    const err = (i: number, on: boolean) => {
+      const e = steps[i].querySelector<HTMLElement>('[data-err]');
+      if (e) e.hidden = !on;
+      return !on;
+    };
+
+    form.querySelectorAll('[data-next]').forEach(btn => btn.addEventListener('click', () => {
+      if (cur === 0 && !err(0, !(picked.building && picked.interest))) return;
+      if (cur === 1 && !err(1, !(picked.bill && picked.roof && picked.timeline))) return;
+      show(cur + 1);
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    form.querySelectorAll('[data-back]').forEach(btn => btn.addEventListener('click', () => show(cur - 1)));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      if (!err(2, !(name && phone.length >= 7 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)))) return;
+      const rows: [string, string][] = [
+        ['Building', pickedLabel.building || '—'], ['Interest', pickedLabel.interest || '—'],
+        ['Monthly bill', pickedLabel.bill || '—'], ['Roof / land', pickedLabel.roof || '—'],
+        ['Timeline', pickedLabel.timeline || '—'], ['Name', name],
+        ['Company', String(fd.get('company') || '—')], ['Phone', phone], ['Email', email],
+      ];
+      form.querySelector('[data-summary]')!.innerHTML =
+        rows.map(([k, v]) => `<b>${k}:</b> ${v.replace(/</g, '&lt;')}`).join('<br>');
+      steps.forEach(s => s.classList.remove('on'));
+      bars.forEach(b => b.classList.add('on'));
+      label.textContent = 'Complete';
+      done.hidden = false;
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    form.querySelector('[data-reset]')?.addEventListener('click', () => {
+      done.hidden = true; form.reset();
+      form.querySelectorAll('.chip.sel').forEach(c => c.classList.remove('sel'));
+      Object.keys(picked).forEach(k => delete picked[k]);
+      show(0);
+    });
+
+    // Pre-select interest from ?interest= or in-page [data-interest] links.
+    const selectInterest = (v: string) => {
+      const chip = form.querySelector<HTMLButtonElement>(`[data-group="interest"] .chip[data-value="${v}"]`);
+      chip?.click();
+    };
+    const q = new URLSearchParams(location.search).get('interest');
+    if (q) selectInterest(q);
+    document.querySelectorAll<HTMLElement>('[data-interest]').forEach((el) => {
+      el.addEventListener('click', () => selectInterest(el.dataset.interest!));
+    });
+    show(0);
+  });
+</script>

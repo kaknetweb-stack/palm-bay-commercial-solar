@@ -1,0 +1,20 @@
+---
+interface Props { heading?: string; sub?: string }
+const {
+  heading = 'Put the roof on the payroll.',
+  sub = 'Free site assessment. Written estimate, assumptions stated. A straight answer if solar does not fit your building.',
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap">
+    <p class="mono" style="margin-bottom:18px">Next step — feasibility estimate</p>
+    <h2>{heading}</h2>
+    <div class="row">
+      <p style="max-width:52ch;font-size:18px">{sub}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-ink" href="/contact">Get a feasibility estimate <span class="arr">→</span></a>
+        <a class="btn" href="tel:+13215550148">Call (321) 555-0148</a>
+      </div>
+    </div>
+  </div>
+</section>

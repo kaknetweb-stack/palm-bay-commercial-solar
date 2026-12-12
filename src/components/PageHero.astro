@@ -1,0 +1,20 @@
+---
+interface Props { crumb: string; kicker: string; title: string; title2?: string; lede: string }
+const { crumb, kicker, title, title2, lede } = Astro.props;
+---
+<section>
+  <div class="wrap" style="padding-top:clamp(26px,4vw,48px)">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span><span aria-current="page">{crumb}</span>
+    </nav>
+    <p class="mono" style="margin-top:34px;color:var(--accent-ink)">{kicker}</p>
+    <h1 class="h-page" style="margin-top:16px">{title}{title2 && <><br /><span class="off-1">{title2}</span></>}</h1>
+    <div class="cols" style="margin-top:clamp(24px,3.5vw,40px)">
+      <p class="lede col-7" set:html={lede} />
+      <div class="col-4 start-9" style="display:flex;gap:12px;flex-wrap:wrap;align-content:start">
+        <a class="btn btn-accent" href="/contact">Get a feasibility estimate <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="tel:+13215550148">Call (321) 555-0148</a>
+      </div>
+    </div>
+  </div>
+</section>

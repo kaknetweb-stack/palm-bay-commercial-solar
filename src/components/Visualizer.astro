@@ -1,0 +1,118 @@
+---
+/* Production visualizer — system-size slider driving an SVG monthly chart.
+   Assumptions stated on the page: 1,500 kWh/kW/year, $0.11/kWh planning rate. */
+interface Props { id?: string; dark?: boolean }
+const { id = 'viz', dark = false } = Astro.props;
+const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const perKw = [96,102,128,135,148,145,142,138,128,122,108,108]; // sums to 1,500
+const max = Math.max(...perKw);
+const W = 720, H = 300, base = 258, top = 34;
+const bw = W / 12;
+const bars = perKw.map((v, i) => {
+  const h = ((base - top) * v) / max;
+  return { x: i * bw + 7, y: base - h, w: bw - 14, h, v, m: months[i], peak: v === max };
+});
+---
+<div class:list={['viz', { dark }]} id={id}>
+  <div class="viz-head">
+    <label class="mono" for={`${id}-range`}>System size</label>
+    <div class="viz-size"><span data-out="kw">250</span><small> kW DC</small></div>
+  </div>
+  <input type="range" id={`${id}-range`} min="25" max="1000" step="25" value="250"
+         aria-label="System size in kilowatts" />
+  <div class="viz-scale mono-sm"><span>25 kW</span><span>250</span><span>500</span><span>750</span><span>1,000 kW</span></div>
+
+  <svg class="viz-chart" viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label="Bar chart of estimated monthly solar production for the selected system size">
+    {[0.25, 0.5, 0.75, 1].map(f => (
+      <line x1="0" x2={W} y1={base - (base - top) * f} y2={base - (base - top) * f} class="grid" />
+    ))}
+    {bars.map(b => (
+      <g>
+        <rect class:list={['bar', { peak: b.peak }]} x={b.x} y={b.y} width={b.w} height={b.h} data-v={b.v}>
+          <title>{b.m}: <tspan data-month={b.m}>{Math.round(b.v * 250).toLocaleString('en-US')}</tspan> kWh</title>
+        </rect>
+        <text class="mlab" x={b.x + b.w / 2} y={base + 22} text-anchor="middle">{b.m}</text>
+      </g>
+    ))}
+    <line x1="0" x2={W} y1={base} y2={base} class="axis" />
+  </svg>
+  <p class="mono-sm viz-note">Monthly production profile — Palm Bay planning model. Peak month marked.</p>
+
+  <div class="viz-read">
+    <div><div class="v num" data-out="annual">375,000</div><div class="k">kWh produced / year</div></div>
+    <div><div class="v num accent-v" data-out="savings">$41,250</div><div class="k">Avoided purchases / year</div></div>
+    <div><div class="v num" data-out="monthly">$3,438</div><div class="k">Average / month</div></div>
+    <div><div class="v num" data-out="area">25,000</div><div class="k">Sq ft of roof or land, approx.</div></div>
+  </div>
+  <p class="viz-assump mono-sm">
+    Assumptions: 1,500 kWh per kW per year · $0.11/kWh planning rate · ≈100 sq ft per kW ·
+    before the 30% federal credit and Florida exemptions. Estimate only — a feasibility study
+    replaces these with your bills, your roof and your FPL rate schedule.
+  </p>
+</div>
+
+<style>
+  .viz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .viz-size{font-size:clamp(52px,6vw,84px);font-weight:780;line-height:.9;letter-spacing:-.02em;font-stretch:112%}
+  .viz-size small{font-size:.32em;font-family:var(--mono);font-weight:500;letter-spacing:.08em}
+  .viz input[type=range]{width:100%;appearance:none;height:44px;background:transparent;cursor:pointer;margin-top:6px}
+  .viz input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}
+  .viz input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;background:var(--accent);border:2px solid var(--ink);border-radius:2px}
+  .viz input[type=range]::-moz-range-track{height:2px;background:currentColor}
+  .viz input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--accent);border:2px solid var(--ink);border-radius:2px}
+  .viz-scale{display:flex;justify-content:space-between;color:var(--ink-3)}
+  .viz.dark .viz-scale{color:rgba(236,236,232,.55)}
+  .viz-chart{width:100%;height:auto;margin-top:18px}
+  .viz-chart .bar{fill:var(--ink);transition:height .3s ease,y .3s ease}
+  .viz.dark .viz-chart .bar{fill:var(--ground)}
+  .viz-chart .bar.peak{fill:var(--accent)}
+  .viz-chart .grid{stroke:var(--line-soft);stroke-width:1}
+  .viz.dark .viz-chart .grid{stroke:rgba(236,236,232,.16)}
+  .viz-chart .axis{stroke:currentColor;stroke-width:2}
+  .viz-chart .mlab{font-family:var(--mono);font-size:13px;letter-spacing:.06em;fill:var(--ink-3)}
+  .viz.dark .viz-chart .mlab{fill:rgba(236,236,232,.6)}
+  .viz-note{color:var(--ink-3);margin-top:4px}
+  .viz.dark .viz-note{color:rgba(236,236,232,.55)}
+  .viz-read{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid currentColor;margin-top:30px}
+  .viz-read>div{padding:18px 16px 4px;border-left:1px solid var(--line)}
+  .viz.dark .viz-read>div{border-left-color:rgba(236,236,232,.25)}
+  .viz-read>div:first-child{border-left:0;padding-left:0}
+  .viz-read .v{font-size:clamp(28px,3.4vw,46px);font-weight:770;line-height:1;letter-spacing:-.015em;font-stretch:110%}
+  .viz-read .accent-v{color:var(--accent)}
+  .viz-read .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:9px;line-height:1.6;opacity:.72}
+  .viz-assump{margin-top:26px;line-height:1.9;opacity:.72;text-transform:none;letter-spacing:.03em;font-size:12px}
+  @media (max-width:820px){.viz-read{grid-template-columns:1fr 1fr}.viz-read>div:nth-child(odd){border-left:0;padding-left:0}}
+  @media (prefers-reduced-motion:reduce){.viz-chart .bar{transition:none}}
+</style>
+
+<script>
+  document.querySelectorAll('.viz').forEach((root) => {
+    const range = root.querySelector('input[type=range]') as HTMLInputElement;
+    const out = (k: string) => root.querySelector(`[data-out="${k}"]`)!;
+    const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+    const bars = [...root.querySelectorAll<SVGRectElement>('.bar')];
+    const base = 258, top = 34, max = 148;
+    const update = () => {
+      const kw = Number(range.value);
+      const annual = kw * 1500;
+      out('kw').textContent = fmt(kw);
+      out('annual').textContent = fmt(annual);
+      out('savings').textContent = '$' + fmt(annual * 0.11);
+      out('monthly').textContent = '$' + fmt((annual * 0.11) / 12);
+      out('area').textContent = fmt(kw * 100);
+      // Bars rescale against a 1,000 kW ceiling so growth is visible, floor keeps small systems legible.
+      const scale = 0.25 + 0.75 * (kw / 1000);
+      bars.forEach((b) => {
+        const v = Number(b.dataset.v);
+        const h = ((base - top) * (v / max)) * scale;
+        b.setAttribute('height', String(h));
+        b.setAttribute('y', String(base - h));
+        const t = b.querySelector('tspan');
+        if (t) t.textContent = fmt(v * kw);
+      });
+    };
+    range.addEventListener('input', update);
+    update();
+  });
+</script>

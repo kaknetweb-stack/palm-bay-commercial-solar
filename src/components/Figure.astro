@@ -1,0 +1,15 @@
+---
+interface Props {
+  src: string; alt: string; fig: string; caption: string;
+  width?: number; height?: number; eager?: boolean; band?: boolean; ratio?: string;
+}
+const { src, alt, fig, caption, width = 1600, height = 1067, eager = false, band = false, ratio } = Astro.props;
+---
+<figure class:list={['fig', { band }]}>
+  <div class="ph" style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+    <img src={src} alt={alt} width={width} height={height}
+         loading={eager ? 'eager' : 'lazy'} decoding="async"
+         fetchpriority={eager ? 'high' : undefined} />
+  </div>
+  <figcaption><span><b>{fig}</b>&ensp;—&ensp;{caption}</span><span>28.03° N / 80.59° W</span></figcaption>
+</figure>
