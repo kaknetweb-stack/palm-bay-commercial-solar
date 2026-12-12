@@ -102,5 +102,28 @@
       if (success) { success.classList.add("active"); success.focus(); }
     });
     show(0);
+    form._showStep = show;
+  });
+
+  // Hero intent cards: scroll to the quote form with the interest pre-selected
+  document.querySelectorAll("[data-interest]").forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      var form = document.getElementById("quote-form");
+      if (!form) return;
+      var select = form.querySelector('select[name="interest"]');
+      if (!select) return;
+      e.preventDefault();
+      select.value = card.getAttribute("data-interest");
+      var success = form.querySelector(".form-success");
+      if (success) success.classList.remove("active");
+      var progress = form.querySelector(".progress");
+      if (progress) progress.style.display = "";
+      if (form._showStep) form._showStep(0);
+      if (window.history && history.pushState) {
+        history.pushState(null, "", "#quote-form");
+      }
+      select.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    });
   });
 })();
