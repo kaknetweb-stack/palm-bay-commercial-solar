@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palm Bay Commercial Solar — Commercial Solar Installation in Palm Bay, FL</title>
+<meta name="description" content="Commercial solar installation and services in Palm Bay, Florida. Rooftop, carport and ground-mount systems, battery storage, EV charging and O&M for Brevard County businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f3f0; --paper2:#eceae5; --ink:#111110; --ink2:#1b1b19;
+  --muted:#5f5e58; --line:#d8d5cd; --line-dark:#333330;
+  --accent:#e8490f; --accent-ink:#c93a08;
+  --side:clamp(20px,4.5vw,72px);
+  --radius:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ink);color:var(--paper)}
+.wrap{padding-left:var(--side);padding-right:var(--side);max-width:1680px;margin:0 auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+h1,h2,h3{font-weight:560;letter-spacing:-.035em;line-height:1.02}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:999px;padding:15px 26px;font-size:15px;font-weight:600;border:1px solid var(--ink);transition:background .35s var(--ease),color .35s var(--ease);cursor:pointer}
+.btn .arr{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;transition:transform .35s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn:hover .arr{transform:rotate(45deg)}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.light:hover{background:transparent;color:var(--paper)}
+.link-u{font-weight:600;background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .4s var(--ease)}
+.link-u:hover{background-size:0% 1px}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .4s,box-shadow .4s}
+header.scrolled{background:rgba(244,243,240,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px}
+.logo{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.logo sup{font-size:10px;font-weight:600;vertical-align:super}
+.logo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+nav.main{display:flex;gap:34px;font-size:15px;font-weight:500}
+nav.main a{position:relative;padding:4px 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
+.hright{display:flex;align-items:center;gap:22px}
+.hphone{font-weight:600;font-size:15px;white-space:nowrap}
+.burger{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .3s}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);transition:transform .4s var(--ease),background .3s}
+.burger:hover{background:var(--ink)}
+.burger:hover span{background:var(--paper)}
+body.menu-open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+body.menu-open header{background:transparent;box-shadow:none;backdrop-filter:none}
+body.menu-open .logo,body.menu-open .hphone{color:var(--paper)}
+body.menu-open .logo small{color:#a9a79e}
+body.menu-open .burger{border-color:var(--paper)}
+body.menu-open .burger span{background:var(--paper)}
+body.menu-open nav.main,body.menu-open .hright .btn{opacity:0;pointer-events:none}
+nav.main,.hright .btn{transition:opacity .3s}
+
+/* fullscreen overlay menu */
+.overlay{position:fixed;inset:0;background:var(--ink2);color:var(--paper);z-index:55;clip-path:inset(0 0 100% 0);transition:clip-path .65s var(--ease);visibility:hidden}
+body.menu-open .overlay{clip-path:inset(0 0 0% 0);visibility:visible}
+.overlay-inner{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:44px}
+.overlay nav{display:flex;flex-direction:column}
+.overlay nav a{font-size:clamp(38px,7.5vw,84px);font-weight:560;letter-spacing:-.035em;line-height:1.12;display:flex;align-items:baseline;gap:18px;width:fit-content;transition:color .3s,transform .45s var(--ease)}
+.overlay nav a small{font-size:14px;font-weight:600;color:#8f8d84;letter-spacing:0}
+.overlay nav a:hover{color:var(--accent);transform:translateX(14px)}
+.overlay-foot{display:flex;flex-wrap:wrap;gap:28px 64px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line-dark);font-size:15px;color:#c9c7bd}
+.overlay-foot b{display:block;color:var(--paper);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(140px,19vh,210px)}
+.hero h1{font-size:clamp(52px,9.2vw,148px);max-width:12ch;margin-top:26px}
+.hero h1 .thin{color:#9c9a91}
+.hero-row{display:grid;grid-template-columns:1fr;gap:28px;margin-top:44px;align-items:end}
+.hero-sub{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:52ch;color:#33322d}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.hero-media{margin-top:clamp(44px,6vw,84px)}
+.hero-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/8.2;background:var(--paper2)}
+.hero-img img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.caption{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-top:14px;font-size:13.5px;color:var(--muted);font-weight:500}
+.caption b{color:var(--ink);font-weight:600}
+
+/* marquee */
+.marquee{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
+.marquee-track span{font-size:clamp(20px,2.4vw,30px);font-weight:560;letter-spacing:-.02em;white-space:nowrap;padding-right:18px}
+.marquee-track i{font-style:normal;color:var(--accent);padding-right:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-top:clamp(80px,10vw,150px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(40px,5vw,72px)}
+.sec-head h2{font-size:clamp(38px,5.4vw,76px);max-width:16ch;margin-top:18px}
+.sec-head h2 sup{font-size:.32em;font-weight:600;color:var(--muted);letter-spacing:0;vertical-align:super}
+.sec-note{max-width:38ch;color:var(--muted);font-size:16px}
+
+/* statement */
+.statement{font-size:clamp(30px,4.3vw,60px);font-weight:560;letter-spacing:-.03em;line-height:1.16;max-width:24ch}
+.statement .chip{display:inline-block;width:1.9em;height:.92em;border-radius:999px;overflow:hidden;vertical-align:-.12em;margin:0 .08em}
+.statement .chip img{width:100%;height:100%;object-fit:cover}
+.statement .dim{color:#9c9a91}
+.counters{display:grid;grid-template-columns:repeat(2,1fr);margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--line)}
+.counter{padding:30px 24px 34px 0;border-bottom:1px solid var(--line)}
+.counter .num{font-size:clamp(44px,5vw,72px);font-weight:560;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.counter .num em{font-style:normal;color:var(--accent)}
+.counter p{margin-top:10px;color:var(--muted);font-size:15px;max-width:26ch}
+
+/* systems — offset portfolio grid */
+.sys-grid{display:grid;grid-template-columns:1fr;gap:56px 40px}
+.sys{cursor:pointer}
+.sys-img{border-radius:var(--radius);overflow:hidden;background:var(--paper2);position:relative}
+.sys-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .9s var(--ease)}
+.sys:hover .sys-img img{transform:scale(1.055)}
+.sys-img::after{content:"↗";position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:translateY(8px) rotate(-30deg);transition:opacity .4s,transform .5s var(--ease)}
+.sys:hover .sys-img::after{opacity:1;transform:none}
+.sys-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px}
+.sys-meta h3{font-size:clamp(22px,2vw,28px)}
+.sys-meta h3 sup{font-size:12px;color:var(--muted);font-weight:600}
+.sys-meta span{font-size:13.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.sys p{color:var(--muted);font-size:15.5px;margin-top:6px;max-width:46ch}
+.ar-wide{aspect-ratio:16/10}.ar-tall{aspect-ratio:4/4.6}.ar-mid{aspect-ratio:4/3.1}
+
+/* economics + estimator */
+.dark{background:var(--ink2);color:var(--paper);border-radius:clamp(20px,3vw,36px);margin-left:calc(var(--side)/2);margin-right:calc(var(--side)/2);padding:clamp(56px,7vw,110px) clamp(24px,5vw,84px)}
+.dark .eyebrow{color:#c9c7bd}
+.dark h2{font-size:clamp(38px,5vw,72px);margin-top:18px;max-width:15ch}
+.econ-grid{display:grid;grid-template-columns:1fr;gap:56px;margin-top:clamp(44px,5vw,72px)}
+.econ-points{list-style:none}
+.econ-points li{padding:24px 0;border-top:1px solid var(--line-dark);display:grid;grid-template-columns:44px 1fr;gap:18px}
+.econ-points li:last-child{border-bottom:1px solid var(--line-dark)}
+.econ-points .n{font-size:13px;font-weight:600;color:#8f8d84;padding-top:5px}
+.econ-points h3{font-size:21px;margin-bottom:6px}
+.econ-points p{color:#b9b7ac;font-size:15.5px;max-width:52ch}
+.estimator{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:clamp(26px,3vw,42px)}
+.estimator h3{font-size:24px}
+.estimator .sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+.slider-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:34px}
+.slider-row .kw{font-size:clamp(40px,4vw,56px);font-weight:560;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.slider-row .kw small{font-size:18px;color:var(--muted);font-weight:600}
+.slider-row span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);border-radius:2px;margin:26px 0 8px;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;transition:transform .25s var(--ease)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink);cursor:pointer}
+.range-ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:38px;border-bottom:1px solid var(--line)}
+.bar{flex:1;background:#cfccc2;border-radius:5px 5px 0 0;transition:height .5s var(--ease);min-height:4px}
+.bar.peak{background:var(--accent)}
+.bar-labels{display:flex;gap:6px;margin-top:10px}
+.bar-labels span{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.readout .v{font-size:clamp(21px,2.2vw,30px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.readout p{font-size:13px;color:var(--muted);margin-top:4px}
+.assump{margin-top:24px;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* process */
+.proc{border-top:1px solid var(--line)}
+.proc-row{display:grid;grid-template-columns:1fr;gap:14px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
+.proc-row .pn{font-size:15px;font-weight:600;color:var(--muted)}
+.proc-row h3{font-size:clamp(26px,3vw,38px);max-width:20ch}
+.proc-row p{color:var(--muted);max-width:52ch}
+.proc-row .thumb{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--paper2)}
+.proc-row .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.proc-row:hover .thumb img{transform:scale(1.06)}
+
+/* towns */
+.towns{border-top:1px solid var(--line)}
+.town{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px 6px;border-bottom:1px solid var(--line);transition:padding-left .45s var(--ease),background .3s}
+.town .tname{font-size:clamp(26px,3.6vw,48px);font-weight:560;letter-spacing:-.03em;line-height:1.1}
+.town .tname sup{font-size:13px;color:var(--accent-ink);font-weight:700}
+.town .tmeta{font-size:14px;color:var(--muted);font-weight:500;white-space:nowrap}
+.town:hover{padding-left:22px;background:#efede7}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;font:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 6px;font-size:clamp(19px,2.2vw,26px);font-weight:560;letter-spacing:-.02em;color:var(--ink)}
+.faq-q .plus{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:400;transition:transform .45s var(--ease),background .3s,color .3s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.faq-a p{padding:0 6px 30px;color:var(--muted);max-width:68ch}
+.no-js .faq-a{max-height:none}
+
+/* footer */
+footer{background:var(--ink2);color:var(--paper);margin-top:clamp(90px,11vw,160px);border-radius:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0 0;overflow:hidden}
+.foot-cta{padding-top:clamp(70px,9vw,130px)}
+.foot-cta .eyebrow{color:#c9c7bd}
+.foot-cta h2{font-size:clamp(48px,8.4vw,128px);margin-top:24px;max-width:11ch}
+.foot-cta h2 .thin{color:#77756c}
+.foot-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:44px}
+.foot-cols{display:grid;grid-template-columns:1fr;gap:36px;margin-top:clamp(64px,8vw,110px);padding-top:40px;border-top:1px solid var(--line-dark);font-size:15px;color:#c9c7bd}
+.foot-cols b{display:block;color:var(--paper);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+.foot-cols a{display:block;padding:3px 0;width:fit-content}
+.foot-cols a:hover{color:var(--accent)}
+.giant{font-size:clamp(64px,13.5vw,220px);font-weight:700;letter-spacing:-.045em;line-height:.92;white-space:nowrap;text-align:center;transform:translateY(.18em);color:#262622;user-select:none}
+.legal{padding:26px 0 110px;border-top:1px solid var(--line-dark);font-size:13px;color:#8f8d84;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+
+/* sticky mobile bar */
+.stickybar{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:flex;gap:10px;transform:translateY(140%);transition:transform .55s var(--ease)}
+.stickybar.show{transform:none}
+.stickybar a{flex:1;text-align:center;padding:16px;border-radius:999px;font-weight:600;font-size:15.5px}
+.stickybar .call{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 34px rgba(17,17,16,.16)}
+.stickybar .est{background:var(--ink);color:var(--paper);box-shadow:0 12px 34px rgba(17,17,16,.22)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}
+
+@media(min-width:760px){
+  .hero-row{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .hero-cta{justify-content:flex-end}
+  .counters{grid-template-columns:repeat(4,1fr)}
+  .counter{border-bottom:none;padding-right:28px}
+  .sys-grid{grid-template-columns:repeat(12,1fr)}
+  .sys.w7{grid-column:span 7}.sys.w5{grid-column:span 5}.sys.w6{grid-column:span 6}
+  .sys.drop{margin-top:90px}
+  .econ-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(48px,5vw,90px)}
+  .proc-row{grid-template-columns:70px minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:32px}
+  .foot-cols{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:1020px){nav.main{display:none}.hphone{display:none}}
+@media(max-width:759px){
+  .hright .btn{display:none}
+  .hero-img{aspect-ratio:4/3.4}
+  .readouts{grid-template-columns:1fr 1fr}
+  .town .tmeta{display:none}
+  .dark{margin-left:10px;margin-right:10px}
+}
+@media(min-width:760px){.stickybar{display:none}.legal{padding-bottom:34px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+<header id="header">
+  <div class="wrap hbar">
+    <a class="logo" href="#top">Palm Bay<sup>®</sup><small>Commercial Solar</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="#systems">Systems</a>
+      <a href="#economics">Economics</a>
+      <a href="#process">Process</a>
+      <a href="#area">Service area</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hright">
+      <a class="hphone" href="tel:+13215550148">(321) 555-0148</a>
+      <a class="btn" href="#contact">Get an estimate <span class="arr">↗</span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="wrap overlay-inner">
+    <nav aria-label="Menu">
+      <a href="#systems"><small>01</small>Systems</a>
+      <a href="#economics"><small>02</small>Economics</a>
+      <a href="#process"><small>03</small>Process</a>
+      <a href="#area"><small>04</small>Service area</a>
+      <a href="#faq"><small>05</small>FAQ</a>
+      <a href="#contact"><small>06</small>Contact</a>
+    </nav>
+    <div class="overlay-foot">
+      <div><b>Call</b><a href="tel:+13215550148">(321) 555-0148</a></div>
+      <div><b>Email</b><a href="mailto:hello@example.com">hello@example.com</a></div>
+      <div><b>Based in</b>Palm Bay, Florida — serving Brevard County</div>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <p class="eyebrow rv">Commercial solar — Palm Bay, Florida</p>
+    <h1 class="rv d1">Solar, built for <span class="thin">Florida</span> business.</h1>
+    <div class="hero-row">
+      <p class="hero-sub rv d1">Rooftop, carport and ground-mount systems for warehouses, retail, offices and industrial buildings across Brevard County — engineered for hurricane wind loads, priced against your actual FPL bill.</p>
+      <div class="hero-cta rv d2">
+        <a class="btn" href="#estimator">Estimate production <span class="arr">↗</span></a>
+        <a class="link-u" href="tel:+13215550148">Call (321) 555-0148</a>
+      </div>
+    </div>
+    <div class="hero-media rv">
+      <div class="hero-img"><img id="heroImg" src="/images/crew-installing-rooftop-solar.webp" alt="Installation crew mounting solar panels on a commercial rooftop in Florida"></div>
+      <div class="caption"><span><b>Rooftop installation</b> — racking and modules set by our own crew</span><span>Palm Bay, FL · Brevard County</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mqTrack">
+      <span>Rooftop systems</span><i>✦</i><span>Solar carports</span><i>✦</i><span>Ground-mount</span><i>✦</i><span>Battery storage</span><i>✦</i><span>EV charging</span><i>✦</i><span>Operations &amp; maintenance</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- STATEMENT / PROOF -->
+  <section class="wrap">
+    <p class="eyebrow rv">Why here, why now</p>
+    <p class="statement rv d1" style="margin-top:26px">Your roof already sits in the Florida sun <span class="chip"><img src="/images/hero-warehouse-rooftop-solar.webp" alt=""></span> all day. We turn that idle surface <span class="dim">into a power plant</span> <span class="chip"><img src="/images/torque-racking-bolt.webp" alt=""></span> your business owns.</p>
+    <div class="counters rv">
+      <div class="counter"><div class="num">5.4</div><p>Peak sun hours per day in Palm Bay — among the best solar resource in the eastern US</p></div>
+      <div class="counter"><div class="num">230<em>+</em></div><p>Sunny days a year on the Space Coast</p></div>
+      <div class="counter"><div class="num">1,500</div><p>Kilowatt-hours per installed kilowatt, per year, typical yield here</p></div>
+      <div class="counter"><div class="num">30<em>%</em></div><p>Federal commercial tax credit on eligible system cost — confirm details with your CPA</p></div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS -->
+  <section class="wrap" id="systems">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">What we build</p>
+        <h2 class="rv d1">Systems <sup>(06)</sup></h2>
+      </div>
+      <p class="sec-note rv d2">Six ways a commercial property in Brevard County can generate, store and use its own power. Every system is designed around your roof, your load profile and your utility meter.</p>
+    </div>
+    <div class="sys-grid">
+      <article class="sys w7 rv">
+        <div class="sys-img ar-wide"><img src="/images/hero-warehouse-rooftop-solar.webp" alt="Solar array covering a large warehouse rooftop"></div>
+        <div class="sys-meta"><h3>Rooftop solar <sup>01</sup></h3><span>Warehouses · Retail · Offices</span></div>
+        <p>Ballasted or mechanically attached arrays that respect your roof warranty, with wind-load engineering for Florida hurricane codes.</p>
+      </article>
+      <article class="sys w5 drop rv d1">
+        <div class="sys-img ar-tall"><img src="/images/carport-golden-hour.webp" alt="Solar carport canopy over a commercial parking lot"></div>
+        <div class="sys-meta"><h3>Solar carports <sup>02</sup></h3><span>Parking lots</span></div>
+        <p>Shade for staff and customers, generation overhead. The parking lot starts paying rent.</p>
+      </article>
+      <article class="sys w5 rv">
+        <div class="sys-img ar-mid"><img src="/images/stock-ground-mount-array.jpg" alt="Ground-mounted solar array in an open field"></div>
+        <div class="sys-meta"><h3>Ground-mount <sup>03</sup></h3><span>Open land · Campuses</span></div>
+        <p>Fixed-tilt or tracking arrays on unused acreage, sized to the meter rather than the roofline.</p>
+      </article>
+      <article class="sys w7 rv d1">
+        <div class="sys-img ar-wide"><img src="/images/battery-storage-electrical-room.webp" alt="Battery storage cabinets in a commercial electrical room"></div>
+        <div class="sys-meta"><h3>Battery storage <sup>04</sup></h3><span>Peak shaving · Backup</span></div>
+        <p>Shave demand peaks, ride through outages, and keep critical loads running when the grid does not.</p>
+      </article>
+      <article class="sys w6 rv">
+        <div class="sys-img ar-mid"><img src="/images/stock-ev-charging-plug.jpg" alt="Electric vehicle plugged into a charging station"></div>
+        <div class="sys-meta"><h3>EV charging <sup>05</sup></h3><span>Fleets · Staff · Customers</span></div>
+        <p>Level 2 and DC fast charging paired with on-site generation, so vehicles charge on your own power.</p>
+      </article>
+      <article class="sys w6 drop rv d1">
+        <div class="sys-img ar-mid"><img src="/images/engineer-facilities-manager-rooftop.webp" alt="Engineer reviewing a rooftop solar system with a facilities manager"></div>
+        <div class="sys-meta"><h3>Operations &amp; maintenance <sup>06</sup></h3><span>Monitoring · Service</span></div>
+        <p>Monitoring, inspections, cleaning and repairs that keep production where the proposal said it would be.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ECONOMICS -->
+  <section id="economics" style="padding-top:clamp(80px,10vw,150px)">
+    <div class="dark">
+      <p class="eyebrow rv">The economics</p>
+      <h2 class="rv d1">Run the numbers before we ever visit.</h2>
+      <div class="econ-grid">
+        <ul class="econ-points rv">
+          <li><span class="n">01</span><div><h3>Federal tax credit</h3><p>Eligible commercial systems can claim a 30% federal investment tax credit. Timing rules apply to when construction begins and when the system is placed in service — confirm your position with your CPA. This is not tax advice.</p></div></li>
+          <li><span class="n">02</span><div><h3>FPL net metering</h3><p>Florida Power &amp; Light serves Palm Bay, and Florida offers full retail net metering: power you export offsets power you import, so daytime generation works against your whole bill.</p></div></li>
+          <li><span class="n">03</span><div><h3>Florida exemptions</h3><p>Solar equipment is exempt from Florida sales tax, and qualifying renewable systems receive property-tax relief. We will walk through what applies to your parcel.</p></div></li>
+          <li><span class="n">04</span><div><h3>Built for the coast</h3><p>Every design is engineered for hurricane wind loads and Florida building code, with corrosion-resistant hardware specified for salt air.</p></div></li>
+        </ul>
+        <div class="estimator rv d1" id="estimator">
+          <h3>Production estimator</h3>
+          <p class="sub">Drag to your system size. Monthly output for a typical Palm Bay array — May is the peak month.</p>
+          <div class="slider-row"><div class="kw"><span id="kwVal">250</span> <small>kW</small></div><span>System size</span></div>
+          <input type="range" id="kwRange" min="25" max="1000" step="5" value="250" aria-label="System size in kilowatts">
+          <div class="range-ends"><span>25 kW</span><span>1,000 kW</span></div>
+          <div class="bars" id="bars" aria-hidden="true">
+            <div class="bar" style="height:69%"></div><div class="bar" style="height:73%"></div><div class="bar" style="height:94%"></div><div class="bar" style="height:96%"></div><div class="bar peak" style="height:100%"></div><div class="bar" style="height:96%"></div><div class="bar" style="height:94%"></div><div class="bar" style="height:90%"></div><div class="bar" style="height:84%"></div><div class="bar" style="height:84%"></div><div class="bar" style="height:71%"></div><div class="bar" style="height:69%"></div>
+          </div>
+          <div class="bar-labels" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+          <div class="readouts">
+            <div class="readout"><div class="v" id="kwhVal">375,000</div><p>kWh generated per year</p></div>
+            <div class="readout"><div class="v" id="saveVal">$41,250</div><p>Estimated value per year</p></div>
+            <div class="readout"><div class="v" id="areaVal">23,750</div><p>Sq ft of roof or canopy</p></div>
+          </div>
+          <p class="assump">Estimate only. Assumes roughly 1,500 kWh per kW per year in Palm Bay, electricity valued at $0.11/kWh, and about 95 sq ft per kW. Your site survey replaces these assumptions with your roof, shading and rate schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="wrap" id="process">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">How it works</p>
+        <h2 class="rv d1">From bill to switch-on <sup>(04)</sup></h2>
+      </div>
+      <p class="sec-note rv d2">One team from first analysis to final inspection. You deal with the people who design and build the system, not a call center.</p>
+    </div>
+    <div class="proc">
+      <div class="proc-row rv">
+        <span class="pn">01.</span>
+        <h3>Bill &amp; site analysis</h3>
+        <p>We read twelve months of FPL bills, check roof age and structure, and model production against your actual load — before quoting anything.</p>
+        <div class="thumb"><img src="/images/engineer-facilities-manager-rooftop.webp" alt="Engineer walking a commercial rooftop with a facilities manager"></div>
+      </div>
+      <div class="proc-row rv">
+        <span class="pn">02.</span>
+        <h3>Design &amp; permitting</h3>
+        <p>Engineered drawings, wind-load calculations and permit packages for the City of Palm Bay or Brevard County, plus the FPL interconnection application.</p>
+        <div class="thumb"><img src="/images/torque-racking-bolt.webp" alt="Close-up of racking hardware being torqued to specification"></div>
+      </div>
+      <div class="proc-row rv">
+        <span class="pn">03.</span>
+        <h3>Installation</h3>
+        <p>Our crew installs racking, modules, inverters and monitoring with minimal disruption to operations below — most roofs stay open for business throughout.</p>
+        <div class="thumb"><img src="/images/crew-installing-rooftop-solar.webp" alt="Crew installing solar modules on a commercial roof"></div>
+      </div>
+      <div class="proc-row rv">
+        <span class="pn">04.</span>
+        <h3>Switch-on &amp; monitoring</h3>
+        <p>Inspection, FPL permission to operate, and live production monitoring from day one — with O&amp;M available for the life of the system.</p>
+        <div class="thumb"><img src="/images/solar-carport-parking.webp" alt="Finished solar carport over a parking lot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA -->
+  <section class="wrap" id="area">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">Service area</p>
+        <h2 class="rv d1">Brevard County, covered <sup>(10)</sup></h2>
+      </div>
+      <p class="sec-note rv d2">Based in Palm Bay and working the length of the Space Coast. Distances are approximate road miles from Palm Bay.</p>
+    </div>
+    <div class="towns rv">
+      <a class="town" href="#contact"><span class="tname">Palm Bay <sup>HOME</sup></span><span class="tmeta">—</span></a>
+      <a class="town" href="#contact"><span class="tname">West Melbourne</span><span class="tmeta">≈ 7 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Malabar</span><span class="tmeta">≈ 8 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Melbourne</span><span class="tmeta">≈ 9 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Grant-Valkaria</span><span class="tmeta">≈ 13 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Sebastian</span><span class="tmeta">≈ 20 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Rockledge</span><span class="tmeta">≈ 24 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Cocoa</span><span class="tmeta">≈ 27 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Merritt Island</span><span class="tmeta">≈ 30 mi</span></a>
+      <a class="town" href="#contact"><span class="tname">Titusville</span><span class="tmeta">≈ 42 mi</span></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap" id="faq">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">Questions</p>
+        <h2 class="rv d1">Asked by facilities managers</h2>
+      </div>
+    </div>
+    <div class="faq rv">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Will solar void our roof warranty?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Not when it is designed properly. We coordinate attachment and flashing details with your roofing manufacturer’s requirements, use ballasted systems where appropriate, and document the installation so the warranty stays intact.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How does net metering work with FPL?<span class="plus">+</span></button>
+        <div class="faq-a"><p>When your system produces more than the building uses, the excess flows to the grid and is credited against power you draw later. Florida’s full retail net metering means exported energy offsets imported energy at the retail rate, subject to FPL’s current program terms.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Can the array survive a hurricane?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Systems are engineered to Florida building code wind loads for our coastal wind zone, with racking and attachments specified and torqued to the engineered design. That engineering is part of every permit package we submit.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What size system does our building need?<span class="plus">+</span></button>
+        <div class="faq-a"><p>It starts with your bills, not your roof. We size against twelve months of consumption and your rate schedule, then check what the roof or parking lot can physically host. The estimator above gives a first approximation; the site analysis gives the real number.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Who maintains the system after switch-on?<span class="plus">+</span></button>
+        <div class="faq-a"><p>We can. Monitoring flags underperformance automatically, and our O&amp;M service covers inspections, cleaning, inverter service and storm checks — or we hand monitoring over to your team with training.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot-cta">
+    <p class="eyebrow rv">Start with your bill</p>
+    <h2 class="rv d1">Got a roof? <span class="thin">Let’s talk.</span></h2>
+    <div class="foot-actions rv d2">
+      <a class="btn light" href="mailto:hello@example.com">hello@example.com <span class="arr">↗</span></a>
+      <a class="btn light" href="tel:+13215550148">Call (321) 555-0148 <span class="arr">↗</span></a>
+    </div>
+    <div class="foot-cols">
+      <div><b>Systems</b><a href="#systems">Rooftop solar</a><a href="#systems">Solar carports</a><a href="#systems">Ground-mount</a><a href="#systems">Battery storage</a><a href="#systems">EV charging</a><a href="#systems">O&amp;M</a></div>
+      <div><b>Company</b><a href="#economics">Economics</a><a href="#process">Process</a><a href="#area">Service area</a><a href="#faq">FAQ</a></div>
+      <div><b>Contact</b><a href="tel:+13215550148">(321) 555-0148</a><a href="mailto:hello@example.com">hello@example.com</a><span style="display:block;padding:3px 0">Palm Bay, Florida</span></div>
+      <div><b>Coverage</b><span style="display:block;padding:3px 0">Palm Bay · Melbourne · Cocoa</span><span style="display:block;padding:3px 0">Titusville · Sebastian</span><span style="display:block;padding:3px 0">All of Brevard County</span></div>
+    </div>
+    <div class="giant" aria-hidden="true">PALM BAY</div>
+    <div class="legal">
+      <span>© 2026 Palm Bay Commercial Solar. Demo concept — phone and email are placeholders.</span>
+      <span>Estimates are illustrative, not a quote or tax advice.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="stickybar" id="stickybar">
+  <a class="call" href="tel:+13215550148">Call now</a>
+  <a class="est" href="#estimator">Estimate production</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var header=document.getElementById('header');
+  var burger=document.getElementById('burger');
+  var overlay=document.getElementById('overlay');
+  var sticky=document.getElementById('stickybar');
+  var heroImg=document.getElementById('heroImg');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* duplicate marquee content for a seamless loop */
+  var mq=document.getElementById('mqTrack');
+  mq.innerHTML+=mq.innerHTML;
+
+  /* fullscreen menu */
+  function setMenu(open){
+    document.body.classList.toggle('menu-open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    overlay.setAttribute('aria-hidden',open?'false':'true');
+    document.body.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){
+    setMenu(!document.body.classList.contains('menu-open'));
+  });
+  overlay.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){setMenu(false);});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')setMenu(false);
+  });
+
+  /* header state, sticky bar, hero parallax */
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||0;
+    header.classList.toggle('scrolled',y>40);
+    sticky.classList.toggle('show',y>window.innerHeight*0.85);
+    if(heroImg&&!reduced&&y<window.innerHeight*1.4){
+      heroImg.style.transform='translateY('+(-y*0.055)+'px)';
+    }
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(onScroll);}
+  },{passive:true});
+  onScroll();
+
+  /* reveal on scroll */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  }else{
+    rv.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* estimator */
+  var range=document.getElementById('kwRange');
+  var kwVal=document.getElementById('kwVal');
+  var kwhVal=document.getElementById('kwhVal');
+  var saveVal=document.getElementById('saveVal');
+  var areaVal=document.getElementById('areaVal');
+  var bars=document.querySelectorAll('#bars .bar');
+  var monthly=[0.068,0.072,0.092,0.094,0.098,0.094,0.092,0.088,0.082,0.082,0.070,0.068];
+  var maxM=Math.max.apply(null,monthly);
+  function fmt(n){return Math.round(n).toLocaleString('en-US');}
+  function update(){
+    var kw=parseInt(range.value,10);
+    kwVal.textContent=fmt(kw);
+    var kwh=kw*1500;
+    kwhVal.textContent=fmt(kwh);
+    saveVal.textContent='$'+fmt(kwh*0.11);
+    areaVal.textContent=fmt(kw*95);
+    var scale=0.45+0.55*((kw-25)/(1000-25));
+    bars.forEach(function(bar,i){
+      bar.style.height=Math.max(5,(monthly[i]/maxM)*100*scale)+'%';
+    });
+  }
+  range.addEventListener('input',update);
+  update();
+
+  /* faq accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight='0px';
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        item.classList.add('open');
+        a.style.maxHeight=a.scrollHeight+'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
