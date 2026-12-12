@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+import Figure from '../components/Figure.astro';
+import { breadcrumb, faqSchema } from '../data';
+
+const faqs = [
+  { q: 'What happens after I send the form?',
+    a: 'A person reads it — not a call center queue. Expect a call to talk through the building and arrange the bill review. If solar clearly does not fit, you hear that on the first call, with the reason. If it might fit, stage one begins: twelve months of bills, roof information, and a written feasibility estimate.' },
+  { q: 'What should I have ready?',
+    a: 'Twelve months of FPL bills is the single most useful thing. Roof age and type if you know them, any drawings or prior roof reports, and a sense of your timeline. None of it is required to start the conversation — it just makes the first estimate sharper.' },
+  { q: 'Is the assessment really free?',
+    a: 'Yes. Feasibility and the written estimate cost nothing and obligate nothing. Engineering drawings and permit sets are part of a signed project. The line is clear, and we will tell you exactly where it sits before any invoice exists.' },
+  { q: 'We are not in Palm Bay. Will you still come out?',
+    a: 'If the building is in Brevard County, yes — Melbourne, Cocoa, Titusville, Merritt Island and the rest of the territory list are regular ground. Larger commercial projects travel further. Tell us where the building sits and roughly how big the roof or lot is, and we will give you a straight answer on coverage before anyone drives anywhere.' },
+  { q: 'How fast will we hear back?',
+    a: 'The form takes two minutes; the reply is a phone call, not an automated sequence. If you would rather not wait, call (321) 555-0148 and skip the form entirely. Either way, the first conversation covers the building, the bill and the timeline — and whether solar fits at all.' },
+];
+---
+<Base
+  title="Contact Commercial Solar Palm Bay FL | Free Feasibility Estimate"
+  description="Request a free commercial solar feasibility estimate in Palm Bay, Florida. Three-step form, written estimate with assumptions stated. Call (321) 555-0148."
+  current="/contact"
+  schema={[breadcrumb('Contact', '/contact'), faqSchema(faqs)]}
+>
+  <section>
+    <div class="wrap" style="padding-top:clamp(26px,4vw,48px)">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Contact</span>
+      </nav>
+      <p class="mono" style="margin-top:34px;color:var(--accent-ink)">Contact — feasibility estimate</p>
+      <h1 class="h-page" style="margin-top:16px">Talk to<br /><span class="off-1">the crew<span class="accent">.</span></span></h1>
+      <div class="cols" style="margin-top:clamp(24px,3.5vw,40px)">
+        <p class="lede col-7">Three steps, two minutes. We reply with a <strong>written feasibility estimate</strong> — system size, production model, savings range, incentive picture, assumptions in plain sight. Or skip the form and call.</p>
+        <div class="col-4 start-9">
+          <p class="mono" style="line-height:2.2">
+            Phone<br /><a href="tel:+13215550148" style="font-size:24px;font-weight:600;text-decoration:none">(321) 555-0148</a><br />
+            Email<br /><a href="mailto:hello@example.com" style="font-size:16px">hello@example.com</a><br />
+            Territory<br />Palm Bay &amp; Brevard County, FL
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col-4 reveal">
+          <h2 class="h-sub">What happens next</h2>
+          <div class="process" style="margin-top:24px;border-top-width:2px">
+            <div class="step" style="grid-template-columns:52px 1fr;padding:20px 0">
+              <div class="no" style="font-size:34px">01</div>
+              <div><h3 style="font-size:19px">We call you</h3><p>Talk through the building, the bill, the timeline. Straight answer if solar does not fit.</p></div>
+            </div>
+            <div class="step" style="grid-template-columns:52px 1fr;padding:20px 0">
+              <div class="no" style="font-size:34px">02</div>
+              <div><h3 style="font-size:19px">Bill review</h3><p>Twelve months of FPL bills and roof information become a production and savings model.</p></div>
+            </div>
+            <div class="step" style="grid-template-columns:52px 1fr;padding:20px 0">
+              <div class="no" style="font-size:34px">03</div>
+              <div><h3 style="font-size:19px">Written estimate</h3><p>Size, output, savings range, incentives, assumptions stated. You decide with the math in hand.</p></div>
+            </div>
+          </div>
+          <div style="margin-top:30px">
+            <Figure src="/images/engineer-facilities-manager-rooftop.webp" width={1600} height={1067} ratio="16/11"
+              alt="Engineer reviewing a commercial rooftop array with a facilities manager"
+              fig="Fig. 01" caption="Site walk — measure first, quote second" />
+          </div>
+          <h3 class="h-sub" style="margin-top:34px">Have ready, if you can</h3>
+          <ul class="tick-list" style="margin-top:14px">
+            <li><strong>12 months of FPL bills</strong> — the key input</li>
+            <li><strong>Roof age and type</strong> — TPO, metal, membrane</li>
+            <li><strong>Drawings or roof reports</strong> — if they exist</li>
+            <li><strong>Your timeline</strong> — credit timing rewards early starts</li>
+          </ul>
+        </div>
+        <div class="col-8 reveal">
+          <QuoteForm id="contact-quote-form" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>04</b> / Questions</span><span class="idx">Before you send it</span></div>
+        <h2 class="h-sec">Fair questions</h2>
+      </div>
+      <div class="reveal"><Faq items={faqs} /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumb, faqSchema } from '../data';
+
+const faqs = [
+  { q: 'Do batteries make sense with net metering?',
+    a: 'Sometimes — for demand charges and resilience, not for energy arbitrage. If your FPL bill carries a large demand component, storage can shave the peaks that set it. If outages cost you production, a battery sized to critical loads buys ride-through time. If neither applies, full retail net metering already values your surplus well, and we will tell you to skip the battery and put the money into more array.' },
+  { q: 'Can you service a system another company installed?',
+    a: 'Yes. Monitoring takeovers, fault diagnosis, inverter replacement, storm-damage assessment and repair are regular work. We start with a condition report — production against expectation, wiring and racking inspection, inverter health — so you know what you own before anyone sells you a fix.' },
+  { q: 'How much maintenance does a commercial array need?',
+    a: 'Less than most building systems, but not zero. Monitoring catches underperformance early. Periodic inspection checks torque, wiring, corrosion and roof interfaces. Florida rain handles most soiling; pollen season and coastal salt film occasionally argue for a wash. An O&M agreement bundles monitoring, inspection and priority repair into one line item.' },
+  { q: 'Should EV charging wait until the solar is built?',
+    a: 'Not necessarily. Chargers and solar share electrical infrastructure, so designing them together is cheaper than trenching twice. Load management keeps a bank of chargers from setting a new demand peak. If the fleet decision is still open, we can rough in capacity during the solar build and add chargers when vehicles arrive.' },
+];
+
+const services = [
+  { id: 'design', no: '01', icon: 'gauge', name: 'Design & engineering',
+    body: 'Feasibility, production modeling, structural review, electrical design and permit drawings. The engineering is where commercial projects are won or lost: a layout that respects fire pathways and shading, a structure checked against real loads, and an electrical design that FPL will approve the first time. You see drawings and a fixed scope before construction pricing is final.',
+    specs: [['Deliverable', 'Drawings + production model'], ['Inputs', 'Bills, roof plans, structure'], ['Output', 'Fixed scope, stated assumptions']] },
+  { id: 'installation', no: '02', icon: 'roof', name: 'Installation',
+    body: 'Rooftop, carport and ground-mount construction sequenced around your operation. Crews, crane picks and material staging planned against your dock schedule and parking needs, with daily photo reporting while we are on your roof. The tie-in is scheduled with you, often outside business hours.',
+    specs: [['Structures', 'Roof / carport / ground'], ['On site', '2–6 weeks typical rooftop'], ['Reporting', 'Daily photos + status']] },
+  { id: 'storage', no: '03', icon: 'battery', name: 'Battery storage',
+    body: 'Storage earns its place two ways in Palm Bay: cutting demand charges, and keeping critical loads alive when the grid drops. We size against your interval load data — not a brochure — and integrate with the array so charging follows production. If the numbers say skip it, we say skip it.',
+    specs: [['Use cases', 'Demand shaving · resilience'], ['Sizing', 'From interval load data'], ['Integration', 'Array + switchgear + controls']] },
+  { id: 'ev-charging', no: '04', icon: 'ev', name: 'Workplace EV charging',
+    body: 'Fleet and staff charging designed with the solar, not bolted on after. Load management spreads charging across the day so a row of vehicles does not set a new demand peak, and daytime charging soaks up production that would otherwise export. Carport structures carry chargers, lighting and generation in one build.',
+    specs: [['For', 'Fleets · staff · customers'], ['Control', 'Load-managed, solar-aware'], ['Build', 'Standalone or carport-integrated']] },
+  { id: 'monitoring', no: '05', icon: 'gauge', name: 'Monitoring',
+    body: 'Every system we build reports production against the model it was sold on. Underperformance — a failed string, a tripped inverter, new shading — gets flagged in days, not discovered on an annual bill review. You get a plain-language report: what the roof produced, what it earned, what needs attention.',
+    specs: [['Watch', 'Production vs. model'], ['Alerts', 'Faults flagged in days'], ['Reports', 'Monthly + annual, plain language']] },
+  { id: 'maintenance', no: '06', icon: 'wrench', name: 'Maintenance & repair',
+    body: 'Inspection, torque checks, wiring and corrosion review, inverter service, storm-damage assessment and repair — for systems we built and systems we inherited. After a hurricane, the first job is a condition report you can hand to your insurer: what is damaged, what is safe, what it takes to restore production.',
+    specs: [['Coverage', 'O&M agreements available'], ['Storm work', 'Assessment + insurer report'], ['Inherited systems', 'Condition report first']] },
+];
+---
+<Base
+  title="Commercial Solar Services Palm Bay FL | Design, Storage, EV Charging & O&M"
+  description="Commercial solar services in Palm Bay, Florida: design and engineering, installation, battery storage, workplace EV charging, monitoring, maintenance and repair across Brevard County."
+  current="/services"
+  schema={[breadcrumb('Services', '/services'), faqSchema(faqs)]}
+>
+  <PageHero
+    crumb="Services"
+    kicker="Services — design to decades"
+    title="One crew."
+    title2="Every discipline."
+    lede="A commercial array is a 25-year asset. The company that designs it should be the company that answers when production dips in year nine. <strong>Design, build, storage, charging, monitoring and repair</strong> — under one roof, in Palm Bay."
+  />
+
+  <section>
+    <div class="wrap" style="margin-top:clamp(36px,5vw,60px)">
+      <Figure band eager src="/images/engineer-facilities-manager-rooftop.webp" width={1600} height={1067}
+        alt="Engineer and facilities manager reviewing plans beside a commercial rooftop solar array"
+        fig="Fig. 01" caption="Design review on the roof — where the drawings meet the building" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      {services.map((s, i) => (
+        <article id={s.id} style={`scroll-margin-top:90px;${i > 0 ? 'margin-top:clamp(52px,7vw,88px)' : ''}`} class="reveal">
+          <div class="cols">
+            <div class="col-2" style="grid-column:span 2">
+              <div style="font-size:clamp(44px,5vw,72px);font-weight:780;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink)">{s.no}</div>
+              <div style="margin-top:18px;color:var(--accent-ink)"><Icon name={s.icon} size={36} /></div>
+            </div>
+            <div class="col-6">
+              <h2 class="h-sec" style="font-size:clamp(32px,4.4vw,58px)">{s.name}</h2>
+              <div class="prose" style="margin-top:20px"><p>{s.body}</p></div>
+              <p style="margin-top:6px"><a class="tlink" href={`/contact?interest=${s.id === 'design' || s.id === 'installation' ? 'rooftop' : s.id === 'ev-charging' ? 'ev' : s.id === 'monitoring' || s.id === 'maintenance' ? 'maintenance' : s.id}`}>Ask about {s.name.toLowerCase()} →</a></p>
+            </div>
+            <div class="col-4">
+              <table class="spec-table">
+                <caption>{s.name} — specs</caption>
+                <tbody>
+                  {s.specs.map(([k, v]) => (
+                    <tr><th scope="row">{k}</th><td data-label="Spec">{v}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col-7 reveal">
+          <Figure src="/images/battery-storage-electrical-room.webp" width={1600} height={1067} ratio="16/10"
+            alt="Battery storage cabinets and electrical equipment in a commercial electrical room"
+            fig="Fig. 02" caption="Storage and switchgear — sized to the load profile" />
+        </div>
+        <div class="col-4 start-9 reveal">
+          <h3 class="h-sub">Expansion, planned in</h3>
+          <div class="prose" style="margin-top:16px">
+            <p>Loads grow. Second shifts, new lines, a fleet going electric. Systems we design leave electrical headroom and layout room where the site allows, so expansion is an addition — not a rebuild.</p>
+            <p>Tell us where the building is headed in five years. The cheapest kilowatt is the one planned for today.</p>
+          </div>
+          <div style="margin-top:26px">
+            <Figure src="/images/stock-ev-charging-plug.jpg" width={1600} height={1065} ratio="16/10"
+              alt="EV charging connector plugged into a vehicle"
+              fig="Fig. 03" caption="Workplace charging — load-managed" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>07</b> / Questions</span><span class="idx">Services, plainly</span></div>
+        <h2 class="h-sec">Worth asking<br /><span class="off-1">before the contract</span></h2>
+      </div>
+      <div class="reveal"><Faq items={faqs} /></div>
+    </div>
+  </section>
+
+  <CtaBand heading="One number to call." sub="Design, build, storage, charging and service from one Palm Bay crew. Start with the free feasibility estimate." />
+</Base>

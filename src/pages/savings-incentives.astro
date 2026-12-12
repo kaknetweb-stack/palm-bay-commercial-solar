@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import Visualizer from '../components/Visualizer.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumb, faqSchema } from '../data';
+
+const faqs = [
+  { q: 'Is the 30% credit still available for commercial projects?',
+    a: 'Yes — the commercial investment tax credit under section 48E covers 30% of eligible cost for qualifying projects, with timing rules that now drive the schedule. Projects that begin construction after July 4, 2026 generally must be placed in service by December 31, 2027. Your eligibility depends on tax position and project structure. Confirm with your CPA; nothing on this page is tax advice.' },
+  { q: 'What is net metering worth to a building that is empty on weekends?',
+    a: 'More than most owners expect. FPL serves Palm Bay with full retail net metering, so surplus weekend generation offsets weekday consumption at the retail rate within program rules. Schools and offices — dark Saturday, busy Monday — still capture the value of Saturday sun. Your rate schedule sets the exact figure, which is why estimates start from twelve months of bills.' },
+  { q: 'Do Florida exemptions really apply to commercial systems?',
+    a: 'Yes. Florida exempts solar equipment from sales tax, and provides a property-tax exemption so the array does not raise the property assessment. Both reduce the true installed cost before the federal credit is calculated. The proposal itemizes each one so your accountant can verify the treatment line by line.' },
+  { q: 'Cash, loan, or lease — which structure fits?',
+    a: 'Cash captures the credit and the full savings, and suits owners with tax appetite. Loans spread the cost while keeping ownership and incentives. Lease and power-purchase structures trade some upside for zero upfront capital and a third party owning the asset. The right answer depends on your cost of capital and tax position; we model the structures side by side with the same production numbers.' },
+];
+---
+<Base
+  title="Commercial Solar Savings & Incentives Palm Bay FL | 30% Federal Credit"
+  description="Commercial solar savings in Palm Bay, Florida: 1,500 kWh per kW per year, the 30% federal commercial tax credit, Florida sales and property tax exemptions, and FPL net metering — with a production estimator."
+  current="/savings-incentives"
+  schema={[breadcrumb('Savings & Incentives', '/savings-incentives'), faqSchema(faqs)]}
+>
+  <PageHero
+    crumb="Savings & Incentives"
+    kicker="Savings & incentives — the numbers"
+    title="30% back."
+    title2="Then the savings."
+    lede="The federal government pays 30% of a qualifying commercial system. Florida waives the sales tax and shields the assessment. FPL credits your surplus at the retail rate. <strong>What is left is arithmetic</strong> — here it is, with the assumptions showing."
+  />
+
+  <section>
+    <div class="wrap" style="margin-top:clamp(36px,5vw,60px)">
+      <div class="stats">
+        <div><div class="v">5.4</div><div class="k">Peak sun hours / day<br />Palm Bay average</div></div>
+        <div><div class="v">1,500</div><div class="k">kWh per kW / year<br />Planning yield</div></div>
+        <div><div class="v">$165</div><div class="k">Saved per kW / year<br />At $0.11/kWh planning rate</div></div>
+        <div><div class="v">30<sup>%</sup></div><div class="k">Federal credit §48E<br />Timing rules apply</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="side-label">Resource — measured climate</span>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>01</b> / The resource</span><span class="idx">Why Palm Bay works</span></div>
+        <h2 class="h-sec">Sun that shows up<br /><span class="off-1">for work</span></h2>
+      </div>
+      <div class="cols">
+        <div class="prose col-6 reveal">
+          <p>Florida's solar resource peaks exactly when commercial buildings need it most. Air-conditioning is the dominant load in a Palm Bay warehouse or office, and it crests on the same summer afternoons the array produces hardest. That coincidence — generation following load — is worth more than the raw kilowatt-hour count suggests.</p>
+          <p>The planning yield we use is <strong>1,500 kWh per kilowatt per year</strong>, a deliberately ordinary figure for a well-oriented commercial array here. Good roofs beat it; shaded or compromised roofs fall short, and the feasibility model says which one yours is before you sign.</p>
+          <p>Rate direction matters too. Every future FPL increase raises the value of power you generate yourself, while the system's cost stays fixed at purchase. A solar array is, among other things, a 25-year hedge bought at today's prices.</p>
+        </div>
+        <div class="col-5 start-8 reveal">
+          <Figure src="/images/stock-warehouse-rooftop-sunset.jpg" width={1400} height={948} ratio="16/11"
+            alt="Commercial rooftop solar array in evening light"
+            fig="Fig. 01" caption="Evening production — still offsetting the cooling load" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>02</b> / Estimator</span><span class="idx">Assumptions stated, always</span></div>
+        <h2 class="h-sec">Run your<br /><span class="off-2">own numbers</span></h2>
+      </div>
+      <div class="cols">
+        <div class="col-8 reveal"><Visualizer id="savings-viz" /></div>
+        <div class="col-4 reveal">
+          <p class="pull" style="font-size:clamp(22px,2.6vw,34px)">250 kW ≈ $41,250 a year, before incentives.</p>
+          <div class="prose" style="margin-top:24px">
+            <p>That is the worked example: 250 kW producing about 375,000 kWh a year, valued at the $0.11/kWh planning rate. The federal credit and Florida exemptions come on top.</p>
+            <p>Your building's number depends on roof orientation, shading, equipment and your FPL rate schedule. The feasibility study replaces every planning assumption with your actuals.</p>
+          </div>
+          <p style="margin-top:18px"><a class="tlink" href="/contact">Get the real number →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>03</b> / Incentives</span><span class="idx">Federal + Florida + FPL</span></div>
+        <h2 class="h-sec">Three layers<br /><span class="off-1">of incentive</span></h2>
+      </div>
+      <div class="reveal">
+        <table class="spec-table">
+          <caption>Incentive stack — commercial solar, Palm Bay, Florida</caption>
+          <thead><tr><th>Incentive</th><th>Value</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Federal commercial ITC (§48E)</th>
+              <td class="mono-cell" data-label="Value">30% of eligible cost</td>
+              <td data-label="What it means">Tax credit against federal liability for qualifying commercial systems. Projects beginning construction after July 4, 2026 generally must be placed in service by December 31, 2027.</td></tr>
+            <tr><th scope="row">Florida sales-tax exemption</th>
+              <td class="mono-cell" data-label="Value">No sales tax on equipment</td>
+              <td data-label="What it means">Solar equipment is exempt from Florida sales tax, reducing installed cost before the federal credit is calculated.</td></tr>
+            <tr><th scope="row">Florida property-tax exemption</th>
+              <td class="mono-cell" data-label="Value">Assessment shielded</td>
+              <td data-label="What it means">The array does not raise your property-tax assessment — the improvement is exempt from added valuation.</td></tr>
+            <tr><th scope="row">FPL net metering</th>
+              <td class="mono-cell" data-label="Value">Full retail credit</td>
+              <td data-label="What it means">Surplus generation exported to the grid offsets later consumption at the retail rate, within program rules. Weekend production counts.</td></tr>
+          </tbody>
+        </table>
+        <p class="mono-sm" style="color:var(--ink-3);margin-top:16px;line-height:1.9">Incentive rules change and eligibility is project-specific. Confirm your position with your CPA or tax advisor. This page is general information, not tax advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ink-sec sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>04</b> / Financing structures</span><span class="idx">Who owns it, who benefits</span></div>
+        <h2 class="h-sec">Three ways<br /><span class="off-2">to pay for it</span></h2>
+      </div>
+      <div class="cols reveal">
+        <div class="col-4" style="border-top:2px solid var(--accent);padding-top:22px">
+          <p class="mono" style="color:var(--accent)">Structure A</p>
+          <h3 class="h-sub" style="margin:12px 0 14px">Cash purchase</h3>
+          <div class="prose"><p>You own the asset, claim the 30% credit, and keep every dollar of savings. Fastest payback, full control, and the array is a balance-sheet asset. Suits owners with tax appetite and capital available.</p></div>
+        </div>
+        <div class="col-4" style="border-top:2px solid var(--ground);padding-top:22px">
+          <p class="mono" style="color:var(--accent)">Structure B</p>
+          <h3 class="h-sub" style="margin:12px 0 14px">Financed purchase</h3>
+          <div class="prose"><p>A loan spreads the cost while ownership and incentives stay with you. Structured well, monthly savings cover much or all of the payment from the first year. The credit still lands on your tax return.</p></div>
+        </div>
+        <div class="col-4" style="border-top:2px solid var(--ground);padding-top:22px">
+          <p class="mono" style="color:var(--accent)">Structure C</p>
+          <h3 class="h-sub" style="margin:12px 0 14px">Lease / PPA</h3>
+          <div class="prose"><p>A third party owns the system; you buy the power or lease the equipment at a rate below the utility's. No upfront capital, no maintenance responsibility — and a smaller share of the upside. Suits owners who value simplicity over maximum return.</p></div>
+        </div>
+      </div>
+      <p class="lede reveal" style="margin-top:44px">We model all three against the same production numbers, so the comparison is honest. <strong>The structure is a finance decision; the physics does not change.</strong></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>05</b> / Questions</span><span class="idx">Money questions, plain answers</span></div>
+        <h2 class="h-sec">Before the<br /><span class="off-1">spreadsheet</span></h2>
+      </div>
+      <div class="reveal"><Faq items={faqs} /></div>
+    </div>
+  </section>
+
+  <CtaBand heading="The deadline is real." sub="Credit timing rules make 2026 the year to start engineering. Free feasibility estimate, assumptions in writing." />
+</Base>

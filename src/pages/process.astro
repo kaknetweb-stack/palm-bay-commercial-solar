@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumb, faqSchema } from '../data';
+
+const faqs = [
+  { q: 'What do you need from us to start?',
+    a: 'Twelve months of FPL bills and whatever roof drawings exist. If drawings do not exist, we measure. Structural information helps — original plans, prior roof reports — but its absence does not stop feasibility; it just moves the structural review earlier.' },
+  { q: 'Where do projects usually stall?',
+    a: 'Permitting and interconnection queues, and occasionally a roof that needs work first. Equipment and installation are rarely the long pole. That is why the schedule front-loads engineering and applications, and why starting in 2026 matters for credit timing.' },
+  { q: 'Can the project phase around our busy season?',
+    a: 'Yes, within reason. Installation windows, crane picks and the electrical tie-in are scheduled against your operation. Tell us the weeks that cannot be touched — inventory, season, events — and the plan bends around them. The permit and interconnection clocks keep running meanwhile.' },
+  { q: 'What does permission to operate actually mean?',
+    a: 'It is FPL\u2019s formal approval to run the system connected to the grid, after inspection and meter work. Panels on the roof are not the finish line; permission to operate is. We do not consider the job done, or invoice the final milestone, before it.' },
+];
+
+const steps = [
+  ['01', 'Feasibility & bill analysis', '1–2 weeks', 'Send 12 months of bills',
+   'We review a year of FPL bills, roof drawings and structural information, then model production and savings against your actual rate schedule. You receive a written estimate with every assumption stated — system size, yield, savings range, incentive picture. If the roof is wrong for solar, this is where you hear it, before real money moves.'],
+  ['02', 'Engineering & design', '3–6 weeks', 'Approve the design',
+   'Layout, structural review, electrical design, equipment selection. Wind-load calculations for the specific building and its exposure on this coast. You approve drawings and a fixed scope; changes after this point are change orders, priced before they happen, never after.'],
+  ['03', 'Permitting & interconnection', '4–10 weeks', 'Sign the forms',
+   'City of Palm Bay or Brevard County permits, plus the FPL interconnection application. Two queues, two revision cycles, one throat to choke: ours. You get status updates with dates, not homework. This stage is why credit timing rewards an early start.'],
+  ['04', 'Installation', '2–6 weeks on site', 'Provide roof access',
+   'Racking, modules, inverters, wiring — sequenced around docks, parking and operating hours. Crane picks and the electrical tie-in are scheduled with you, the tie-in often outside business hours. Daily photo reporting while crews are on your roof.'],
+  ['05', 'Inspection & commissioning', '1–3 weeks', 'Walkthrough with us',
+   'Authority inspection, FPL meter work, system testing, monitoring setup and a walkthrough of what was built and how to read it. Permission to operate closes the job. Final milestone invoices after it, not before.'],
+  ['06', 'Monitoring & service', 'Ongoing', 'Read the reports',
+   'Production tracked against the model it was sold on. Faults flagged in days. Annual reporting in plain language: what the roof produced, what it earned, what needs attention. Expansion, storage and charging additions bolt onto the same relationship.'],
+];
+---
+<Base
+  title="Commercial Solar Process Palm Bay FL | Feasibility to Permission to Operate"
+  description="How a commercial solar project runs in Palm Bay, Florida: feasibility and bill analysis, engineering, permitting, FPL interconnection, installation and monitoring — with timelines and responsibilities."
+  current="/process"
+  schema={[breadcrumb('Process', '/process'), faqSchema(faqs)]}
+>
+  <PageHero
+    crumb="Process"
+    kicker="Process — six stages"
+    title="An engineering job"
+    title2="with panels in it."
+    lede="A commercial solar project is an engineering and paperwork exercise with an installation in the middle. <strong>Three to six months</strong> end to end for a typical rooftop. Here is the shape of it — timelines, responsibilities, no mystery."
+  />
+
+  <section>
+    <div class="wrap" style="margin-top:clamp(36px,5vw,60px)">
+      <Figure band eager src="/images/stock-solar-field-blue-sky.jpg" width={1400} height={932}
+        alt="Solar array under a clear blue Florida sky"
+        fig="Fig. 01" caption="The finished article — everything before it is paperwork and engineering" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="side-label">Six stages — who does what</span>
+    <div class="wrap">
+      <div class="process reveal">
+        {steps.map(([no, name, when, you, body]) => (
+          <div class="step">
+            <div class="no">{no}</div>
+            <div><h3>{name}</h3><p>{body}</p></div>
+            <div class="when"><b>{when}</b><br />You: {you}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col-6 reveal">
+          <h2 class="h-sec" style="font-size:clamp(34px,4.6vw,60px)">Where the risk<br />actually sits</h2>
+          <div class="prose" style="margin-top:24px">
+            <p>Not in the panels. Modules and inverters are commodities with long warranties. Commercial projects go wrong in four places: a roof that should have been replaced first, a structure that cannot carry the load, an electrical service that cannot accept the system, and a schedule that ignores permit and interconnection queues.</p>
+            <p>Every one of those is discoverable at feasibility, cheaply. That is the entire point of stage one — and why we would rather lose a project at the estimate than win it and improvise later.</p>
+          </div>
+        </div>
+        <div class="col-5 start-8 reveal">
+          <table class="spec-table">
+            <caption>Who does what</caption>
+            <thead><tr><th>Task</th><th>Owner</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bill analysis &amp; modeling</th><td class="mono-cell" data-label="Owner">Us</td></tr>
+              <tr><th scope="row">Structural &amp; electrical design</th><td class="mono-cell" data-label="Owner">Us</td></tr>
+              <tr><th scope="row">Permits &amp; FPL application</th><td class="mono-cell" data-label="Owner">Us</td></tr>
+              <tr><th scope="row">Installation &amp; commissioning</th><td class="mono-cell" data-label="Owner">Us</td></tr>
+              <tr><th scope="row">Bills, drawings, signatures</th><td class="mono-cell" data-label="Owner">You</td></tr>
+              <tr><th scope="row">Roof / site access</th><td class="mono-cell" data-label="Owner">You</td></tr>
+              <tr><th scope="row">Tax credit claim</th><td class="mono-cell" data-label="Owner">You + your CPA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>07</b> / Questions</span><span class="idx">Schedule and responsibilities</span></div>
+        <h2 class="h-sec">Before stage one</h2>
+      </div>
+      <div class="reveal"><Faq items={faqs} /></div>
+    </div>
+  </section>
+
+  <CtaBand heading="Stage one is free." sub="Send twelve months of bills. Get a written feasibility estimate with the assumptions showing. Then decide." />
+</Base>

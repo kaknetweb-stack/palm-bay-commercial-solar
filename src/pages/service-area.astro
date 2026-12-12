@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumb, TOWNS } from '../data';
+
+const notes: Record<string, string> = {
+  'Palm Bay': 'Home base. Warehouses and industrial sites off I-95, offices and retail along Palm Bay Road and US-1.',
+  'Melbourne': 'Office parks, medical buildings and dealerships. Carport country — big lots, modest roofs.',
+  'West Melbourne': 'Distribution and light industrial with roof area to spare; rooftop systems at warehouse scale.',
+  'Malabar': 'Agricultural and industrial acreage where ground-mount and phased expansion fit naturally.',
+  'Grant-Valkaria': 'Rural commercial and agricultural operations; land-based arrays and storage for resilience.',
+  'Sebastian': 'Southern Brevard and northern Indian River commercial sites, marinas to medical offices.',
+  'Cocoa': 'US-1 corridor commercial and industrial, plus municipal and school rooftops.',
+  'Titusville': 'Space Coast industrial and aerospace-adjacent facilities with serious daytime loads.',
+  'Rockledge': 'Medical, office and municipal buildings; weekend export value through net metering.',
+  'Merritt Island': 'Commercial and marine-adjacent sites where coastal hardware specification earns its keep.',
+};
+---
+<Base
+  title="Commercial Solar Service Area Palm Bay FL | Brevard County, Florida"
+  description="Commercial solar installation and services across Palm Bay and Brevard County, Florida — Melbourne, West Melbourne, Malabar, Sebastian, Cocoa, Titusville, Rockledge and Merritt Island."
+  current="/service-area"
+  schema={[breadcrumb('Service Area', '/service-area')]}
+>
+  <PageHero
+    crumb="Service Area"
+    kicker="Territory — Brevard County"
+    title="Palm Bay first."
+    title2="Space Coast always."
+    lede="We work where we live. Commercial solar across <strong>Palm Bay and Brevard County</strong> — close enough that when a system needs attention after a storm, the crew is already in the county, not dispatching from three hours away."
+  />
+
+  <section>
+    <div class="wrap" style="margin-top:clamp(36px,5vw,60px)">
+      <Figure band eager src="/images/stock-ground-mount-hillside.jpg" width={900} height={1350}
+        alt="Ground-mounted solar rows in open Florida terrain"
+        fig="Fig. 01" caption="Ground-mount territory — acreage beside the building" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="side-label">Ten communities — one county</span>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>01</b> / Communities served</span><span class="idx">Commercial only</span></div>
+        <h2 class="h-sec">The territory,<br /><span class="off-1">town by town</span></h2>
+      </div>
+      <div class="index-list reveal">
+        {TOWNS.map((t, i) => (
+          <a class="row" href="/contact">
+            <span class="no">/{String(i + 1).padStart(2, '0')}</span>
+            <span><span class="name">{t}</span>
+            <span class="spec" style="display:block;text-transform:none;letter-spacing:.02em;font-size:13px">{notes[t]}</span></span>
+            <span class="go">Estimate →</span>
+          </a>
+        ))}
+      </div>
+      <p class="mono-sm" style="color:var(--ink-3);margin-top:18px;line-height:1.9">Outside the list but inside Brevard County? Ask. Large commercial projects travel further than small ones.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col-6 reveal">
+          <h2 class="h-sec" style="font-size:clamp(34px,4.6vw,60px)">Why local<br />is a spec,<br />not a slogan</h2>
+          <div class="prose" style="margin-top:24px">
+            <p>Permitting is local. City of Palm Bay, Melbourne, Titusville and Brevard County each run their own review, and knowing how each desk reads a drawing set saves weeks. Wind exposure is local too — a building two streets from the Indian River lagoon is not engineered like one ten miles inland.</p>
+            <p>Service is the third reason. Commercial systems run for decades through hurricane seasons. When something needs eyes on it, local means days, not a ticket in a national queue.</p>
+          </div>
+        </div>
+        <div class="col-5 start-8 reveal">
+          <table class="spec-table">
+            <caption>Building types we serve</caption>
+            <tbody>
+              <tr><th scope="row">Warehouse / distribution</th><td data-label="Fit">Large flat roofs, daytime load</td></tr>
+              <tr><th scope="row">Office / medical</th><td data-label="Fit">Rooftop + carport, weekend export</td></tr>
+              <tr><th scope="row">School / municipal</th><td data-label="Fit">Summer production, net metering</td></tr>
+              <tr><th scope="row">Dealership / retail</th><td data-label="Fit">Carport shade customers feel</td></tr>
+              <tr><th scope="row">Industrial / agricultural</th><td data-label="Fit">Ground-mount, phased growth</td></tr>
+              <tr><th scope="row">Fleet operations</th><td data-label="Fit">Solar + load-managed charging</td></tr>
+            </tbody>
+          </table>
+          <ul class="tick-list" style="margin-top:26px">
+            <li><strong>FPL territory</strong> — full retail net metering</li>
+            <li><strong>Florida Building Code</strong> wind design, site-specific</li>
+            <li><strong>City &amp; county permits</strong> handled in-house</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>02</b> / The county's roofs</span><span class="idx">What the building stock looks like</span></div>
+        <h2 class="h-sec">Built flat.<br /><span class="off-1">Built for this.</span></h2>
+      </div>
+      <div class="cols">
+        <div class="prose col-6 reveal">
+          <p>Brevard County's commercial stock is unusually solar-friendly. Decades of warehouse, light-industrial and big-box construction along I-95 and US-1 left the county with enormous flat roofs — exactly the surfaces that take ballasted arrays cheaply and hide them from the street. Add school campuses, municipal buildings and dealership lots, and the county's commercial rooftops amount to a power station that has not been switched on yet.</p>
+          <p>The loads match the resource. Air-conditioning dominates commercial consumption here, and it peaks on the same summer afternoons the arrays produce hardest. A warehouse that spends heavily cooling inventory in July is buying its most expensive power at the exact hours its own roof could be generating it. That overlap is the economic engine of every project we model in the county.</p>
+        </div>
+        <div class="prose col-5 start-8 reveal">
+          <p>The coast sets the engineering terms. Wind exposure changes street by street between the lagoon and the interstate, salt air punishes cheap hardware, and afternoon storms test drainage on every flat roof and ground-mount field. Local design is not a preference; it is how the system survives its second decade.</p>
+          <p>Permitting runs through the City of Palm Bay, the other municipalities and Brevard County, each with its own review habits. We work those desks regularly, and FPL interconnection is the same queue for everyone — the advantage is a complete application the first time.</p>
+          <p><a class="tlink" href="/process">How a project runs →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="In the county? On the list." sub="Free site assessment anywhere in Brevard County. Written estimate, assumptions stated, straight answer either way." />
+</Base>

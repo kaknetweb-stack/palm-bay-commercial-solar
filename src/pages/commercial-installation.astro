@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumb, faqSchema } from '../data';
+
+const faqs = [
+  { q: 'Ballasted or attached — which is right for our roof?',
+    a: 'It depends on structure, membrane and wind zone. Ballasted racking sits on the roof with weight and minimal penetrations, which suits many flat roofs with spare load capacity. Attached systems anchor into the structure and handle higher wind uplift with less weight. The structural review decides; anyone who answers before seeing your roof drawings is guessing.' },
+  { q: 'Does installation shut down our operation?',
+    a: 'No. Work is sequenced around loading docks, parking and operating hours. The disruptive moments are crane picks and the final electrical tie-in, both scheduled with you in advance — the tie-in often outside business hours. You get a site plan showing where crews, materials and lifts will be, week by week.' },
+  { q: 'What roof types can carry an array?',
+    a: 'TPO, PVC, metal and modified bitumen are the usual commercial surfaces, each with its own attachment and flashing details. Roof age matters more than roof type: putting a 25-year array on a roof with five years of life left means paying to remove and reinstall it later. If the roof is near end of life, we will tell you to re-roof first.' },
+  { q: 'Who handles permits and FPL?',
+    a: 'We do. City of Palm Bay or Brevard County permitting, structural and electrical drawings, and the FPL interconnection application through to permission to operate. Your part is signatures and site access. Status updates come to you; the queue-watching is ours.' },
+];
+---
+<Base
+  title="Commercial Solar Installation Palm Bay FL | Rooftop, Carport & Ground-Mount"
+  description="Commercial solar panel installation in Palm Bay, Florida: rooftop arrays, solar carports and ground-mount systems engineered for Florida wind loads, permitted and interconnected with FPL."
+  current="/commercial-installation"
+  schema={[breadcrumb('Commercial Installation', '/commercial-installation'), faqSchema(faqs)]}
+>
+  <PageHero
+    crumb="Commercial Installation"
+    kicker="Installation — three structures"
+    title="Built on your roof."
+    title2="Or over your lot."
+    lede="Most Palm Bay projects are rooftop. Carports and ground-mount arrays earn their place when the roof is full, shaded or due for replacement. <strong>The structure follows the site</strong> — never the other way around."
+  />
+
+  <section>
+    <div class="wrap" style="margin-top:clamp(36px,5vw,60px)">
+      <Figure band eager src="/images/hero-warehouse-rooftop-solar.webp" width={1400} height={934}
+        alt="Rows of solar panels across a large commercial warehouse rooftop"
+        fig="Fig. 01" caption="Warehouse rooftop array — the workhorse configuration" />
+    </div>
+  </section>
+
+  <!-- ROOFTOP -->
+  <section class="sec" id="rooftop" style="scroll-margin-top:90px">
+    <span class="side-label">Structure 01 — Rooftop</span>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>01</b> / Rooftop arrays</span><span class="idx">50 kW – 1 MW+</span></div>
+        <h2 class="h-sec">The workhorse</h2>
+      </div>
+      <div class="cols">
+        <div class="prose col-6 reveal">
+          <p>Large flat roofs are the best solar real estate in Brevard County: unshaded, structurally honest, and directly above the load they serve. Ballasted racking keeps penetrations to a minimum on membrane roofs; attached systems anchor to structure where wind uplift or load limits demand it. Either way, the array sits low, out of sight from the street, and tilted for production rather than appearance.</p>
+          <p>Layout is an engineering exercise, not a packing contest. Fire-access pathways, parapet shading, HVAC clearances and drainage patterns all shape the final array. We model production row by row, so the estimate you sign against reflects the roof you actually have — including the corner the afternoon shadow takes.</p>
+          <p>Electrical work is designed around your service: switchgear capacity, transformer limits and FPL interconnection requirements are checked at feasibility, not discovered at inspection. If a service upgrade is needed, it is in the proposal, priced, before you commit.</p>
+        </div>
+        <div class="col-5 start-8 reveal">
+          <table class="spec-table">
+            <caption>Rooftop — planning specs</caption>
+            <tbody>
+              <tr><th scope="row">Typical size</th><td class="mono-cell" data-label="Spec">50 kW – 1 MW+</td></tr>
+              <tr><th scope="row">Roof types</th><td data-label="Spec">TPO, PVC, metal, modified bitumen</td></tr>
+              <tr><th scope="row">Area per kW</th><td class="mono-cell" data-label="Spec">≈ 100 sq ft usable</td></tr>
+              <tr><th scope="row">Racking</th><td data-label="Spec">Ballasted or attached, wind-engineered</td></tr>
+              <tr><th scope="row">On-site install</th><td class="mono-cell" data-label="Spec">2–6 weeks typical</td></tr>
+              <tr><th scope="row">Yield, Palm Bay</th><td class="mono-cell" data-label="Spec">≈ 1,500 kWh/kW/yr</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:22px"><a class="tlink" href="/contact?interest=rooftop">Estimate a rooftop system →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARPORT -->
+  <section class="sec" id="carport" style="padding-top:0;scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>02</b> / Solar carports</span><span class="idx">≈2.5 kW per parking space</span></div>
+        <h2 class="h-sec">Generation,<br /><span class="off-1">plus shade</span></h2>
+      </div>
+      <div class="cols">
+        <div class="col-7 reveal">
+          <Figure src="/images/solar-carport-parking.webp" width={1400} height={934} ratio="16/10"
+            alt="Solar carport canopies shading rows of parked cars"
+            fig="Fig. 02" caption="Carport canopy — steel structure, wind-engineered" />
+        </div>
+        <div class="prose col-4 start-9 reveal">
+          <p>A carport does two jobs. It generates power, and it shades the cars your staff and customers walk back to on an August afternoon. For dealerships, schools and offices with big lots and small roofs, it is often the larger opportunity of the two.</p>
+          <p>Steel structure, foundations and drainage are the cost drivers, so carports price higher per kilowatt than rooftop. The return is a visible asset: customers see it, employees feel it, and the array is easy to reach for service. Lighting and EV charging integrate into the same structure.</p>
+          <p>Wind engineering is non-negotiable. A canopy is a wing if it is built carelessly; ours are calculated for Florida Building Code loads at the site's exposure, with foundations to match.</p>
+          <p><a class="tlink" href="/contact?interest=carport">Estimate a carport →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUND-MOUNT -->
+  <section class="sec" id="ground-mount" style="padding-top:0;scroll-margin-top:90px">
+    <span class="side-label">Structure 03 — Ground-mount</span>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>03</b> / Ground-mount</span><span class="idx">250 kW – multi-MW</span></div>
+        <h2 class="h-sec">For sites<br /><span class="off-2">with acreage</span></h2>
+      </div>
+      <div class="cols">
+        <div class="prose col-6 reveal">
+          <p>Open land beside the building is the simplest solar there is: optimal tilt, optimal orientation, drive-in maintenance rows, and room to expand in phases as load grows. Industrial sites, agricultural operations and campuses with spare acreage get the lowest cost per kilowatt and the easiest service access of any configuration.</p>
+          <p>The questions are civil, not electrical. Soil and drainage, setbacks and zoning, fencing and access roads, and how the array meets the building's service. Florida's afternoon storms make drainage design part of the engineering, not an afterthought — an array field that floods is a maintenance contract you did not want.</p>
+          <p>Phasing is the quiet advantage. Build for today's load, leave the layout and electrical headroom for tomorrow's, and expand when the second shift or the new line arrives.</p>
+        </div>
+        <div class="col-5 start-8 reveal">
+          <Figure src="/images/stock-ground-mount-array.jpg" width={1400} height={932} ratio="16/11"
+            alt="Ground-mounted solar array rows on open land"
+            fig="Fig. 03" caption="Ground-mount field — optimal tilt, easy access" />
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(44px,6vw,72px)" class="reveal">
+        <table class="spec-table">
+          <caption>Sizing a system to a building — planning table</caption>
+          <thead><tr><th>Building</th><th>Typical system</th><th>What we look at</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Warehouse / distribution</th><td class="mono-cell" data-label="Typical system">250–750 kW rooftop</td>
+              <td data-label="What we look at">Roof age and structure, dock shading, daytime load profile</td></tr>
+            <tr><th scope="row">Office / medical</th><td class="mono-cell" data-label="Typical system">75–250 kW rooftop</td>
+              <td data-label="What we look at">HVAC load, weekend export value, carport potential</td></tr>
+            <tr><th scope="row">School / municipal</th><td class="mono-cell" data-label="Typical system">150–500 kW mixed</td>
+              <td data-label="What we look at">Summer-break production, net metering value, grant and credit structure</td></tr>
+            <tr><th scope="row">Dealership / retail</th><td class="mono-cell" data-label="Typical system">100–400 kW carport</td>
+              <td data-label="What we look at">Lot layout, customer shade, visibility, EV charging</td></tr>
+            <tr><th scope="row">Industrial / agricultural</th><td class="mono-cell" data-label="Typical system">500 kW – multi-MW ground</td>
+              <td data-label="What we look at">Acreage, drainage, three-phase service, expansion plans</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIND + PERMITTING -->
+  <section class="ink-sec sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>04</b> / Wind, permits, interconnection</span><span class="idx">The unglamorous third</span></div>
+        <h2 class="h-sec">Engineered for<br /><span class="off-1">the coast</span></h2>
+      </div>
+      <div class="cols">
+        <div class="prose col-6 reveal">
+          <p>Anyone can bolt panels to a roof in calm weather. The work that matters happens on paper first: wind-uplift calculations for the building's height, exposure and roof zones; attachment schedules that put fasteners where the loads actually are; ballast maps that keep weight where the structure can carry it.</p>
+          <p>Then the paperwork. Structural and electrical drawings, City of Palm Bay or Brevard County permits, and the FPL interconnection application — each with its own queue and its own revision cycle. We run all three, and we tell you where each one stands.</p>
+        </div>
+        <div class="col-5 start-8 reveal">
+          <ul class="tick-list">
+            <li><strong>Florida Building Code</strong> wind loads, site-specific</li>
+            <li><strong>Coastal-spec hardware</strong> — salt air is a design input</li>
+            <li><strong>Permits handled</strong> — city, county, revisions</li>
+            <li><strong>FPL interconnection</strong> — application to permission to operate</li>
+            <li><strong>Inspection support</strong> — we walk it with the inspector</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="row"><span class="idx"><b>05</b> / Questions</span><span class="idx">Installation specifics</span></div>
+        <h2 class="h-sec">Asked on<br /><span class="off-2">every site walk</span></h2>
+      </div>
+      <div class="reveal"><Faq items={faqs} /></div>
+    </div>
+  </section>
+
+  <CtaBand heading="Measure the roof first." sub="Free site assessment in Palm Bay and Brevard County. We measure, model and put the number in writing — then you decide." />
+</Base>
